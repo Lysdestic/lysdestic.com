@@ -1,7 +1,7 @@
 {
     "name": "lysdestic.com-astro",
     "type": "module",
-    "version": "80386.3",
+    "version": "80388.4",
     "scripts": {
         "dev": "astro dev",
         "start": "astro dev",

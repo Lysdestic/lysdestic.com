@@ -40,6 +40,7 @@ import portrait from '../assets/images/portrait.png'
         position: relative;
         z-index: 1;
         max-width: 55%;
+        container-type: inline-size;
     }
 
     .portrait-wrap {
@@ -73,6 +74,10 @@ import portrait from '../assets/images/portrait.png'
     @media screen and (max-width: 600px) {
         .portrait-wrap {
             display: none;
+        }
+
+        .gradient-container {
+            max-width: none;
         }
     }
 </style>

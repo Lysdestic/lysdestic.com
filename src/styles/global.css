@@ -747,7 +747,7 @@ address:active {
     }
 
     .intro {
-        font-size: 6rem;
+        font-size: clamp(3rem, 16cqi, 6rem);
     }
 
     .heading-name,

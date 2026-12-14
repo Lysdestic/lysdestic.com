@@ -28,7 +28,7 @@ jobs:
         run: npm run build
         env:
           PUBLIC_STARDATE: ${{ steps.sd.outputs.stardate }}
-      - run: cp .github/cpanel.yml dist/.cpanel.yml
+      - run: install -m 755 .github/host-deploy.sh dist/host-deploy.sh
       - uses: actions/upload-artifact@v4
         with:
           name: deploy_${{ steps.sd.outputs.stardate }}_${{ steps.sd.outputs.sha }}

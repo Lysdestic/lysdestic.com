@@ -5,7 +5,8 @@
 - [ ] **Blog: finish the Hapaw fountain post** — `src/content/blog/hapaw-fountain-home-assistant.md`, remove `draft: true` when done
 - [ ] **Blog: finish the pedalboard post** — `src/content/blog/building-my-pedalboard.md`, remove `draft: true` when done
 - [ ] **Remove `@fontsource/rokkitt`** — unused dependency; the site uses system font stacks and nothing imports it
-- [ ] **Cloudflare SSL/TLS hardening** — Full (strict), Always Use HTTPS, HSTS (6 months, no subdomains, no preload)
+- [ ] **Cloudflare Full (strict)** — needs a `lysdestic.com` certificate on the host first (Cloudflare Origin Certificate via StackCP SSL); the host currently serves only `*.stackcp.com`
+- [ ] **Email SPF and DMARC** — no TXT records yet for StackMail; anyone can spoof `@lysdestic.com` and mail may land in spam
 - [ ] **Cloudflare edge caching (optional)** — cache HTML at the edge and purge on deploy; only worth it if first-byte time matters
 - [ ] **Add more quotes to `quotes.ts`** — current pool is 11, more variety = better per-visit randomness
 
@@ -17,7 +18,8 @@
 
 - [x] **Blog** — content collection, post and tag pages, RSS feed, drafts (dev only), first post
 - [x] **Astro 7 upgrade** — explicit `{' '}` where JSX whitespace compression would join words
-- [x] **Automate deploy** — CI publishes to `production`; `sitedeploy` on AGIMUS deploys over SSH
+- [x] **Automate deploy** — CI publishes to `production`; `sitedeploy` on my local server deploys over SSH
+- [x] **Cloudflare** — www→root redirect, Always Use HTTPS, HSTS (6 months)
 - [x] **Caching** — `.htaccess` headers remove the need to purge
 - [x] **CI quality gate** — format check and build run on every push and pull request
 - [x] **Dependabot** — grouped minor/patch updates; PRs are checked by CI

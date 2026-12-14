@@ -104,7 +104,7 @@ On every page load, the `<h1>` fades in over 2s and the `.gradient-container` co
 
 ### Snow
 
-`Snow.astro` (included in `Layout.astro`) draws a light snowfall overlay. The date check runs in the visitor's browser, so it only snows in December, whenever the site was built.
+`Snow.astro` (included in `Layout.astro`) draws a light snowfall overlay. The date check runs in the visitor's browser, on each page load, so snow starts on December 1 and stops on January 1 without a rebuild.
 
 ### Astro 7 whitespace
 
@@ -228,7 +228,7 @@ The site builds to static files via Astro and is hosted on The Hosting Folks (St
 1. **Push to `main`.** GitHub Actions (`.github/workflows/build-zip.yml`) checks formatting, computes the stardate, builds the site, and:
     - uploads the build as a workflow artifact (kept 7 days, manual fallback), and
     - commits the build output to the `production` branch, along with `host-deploy.sh`.
-2. **Deploy to the host.** On AGIMUS, run:
+2. **Deploy to the host.** From my local server, run:
 
 ```bash
 sitedeploy
@@ -268,6 +268,18 @@ Cloudflare passes HTML through (`cf-cache-status: DYNAMIC`). If something ever l
 - **Canonical URL, Open Graph and Twitter tags** in `Layout.astro`. The preview image is the portrait, resized to a 640px JPEG at build time.
 - **Google Search Console** is verified via the `google-site-verification` meta tag in `Layout.astro`. Keep that tag. **Bing Webmaster Tools** was imported from Search Console.
 - **Sitemap** at `/sitemap-index.xml`, submitted to both.
+
+---
+
+## Cloudflare
+
+Cloudflare sits in front of the host. These settings live in the Cloudflare dashboard, not in this repo:
+
+- **SSL/TLS mode: Full.** The host only serves its shared `*.stackcp.com` certificate, so Full (strict) would fail with a 526 until a certificate for `lysdestic.com` (e.g. a Cloudflare Origin Certificate) is installed on the host.
+- **Always Use HTTPS:** on, so `http://` redirects to `https://`.
+- **HSTS:** 6 months, subdomains off (keeps `*.home` out of it), preload off, no-sniff on.
+- **Redirect rule:** `https://www.*` → `https://${1}`, 301, query string preserved. `www.lysdestic.com` goes to `lysdestic.com`.
+- **Managed robots.txt:** blocks AI crawlers (see below).
 
 ---
 

@@ -73,7 +73,7 @@ src/
 | Post            | `/blog/<slug>`     | Post with date, tags, newer/older links                      |
 | Tag             | `/blog/tags/<tag>` | Posts with that tag                                          |
 | RSS             | `/rss.xml`         | RSS 2.0 feed of published posts                              |
-| Stats for Nerds | `/nerds`           | Hidden page — client, display, build, network, performance   |
+| Stats for Nerds | `/nerds`           | Hidden page — type `nerds` on any page to open it            |
 | 404             | `/404`             | Homer backing into bushes gif                                |
 
 All pages use `Layout.astro`. Most pages use `includeHeading` with `subtitle` (subtitle becomes the `<h1>` and tab title), while pages can also render a custom `<h1>` directly when needed.

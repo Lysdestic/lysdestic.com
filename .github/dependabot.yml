@@ -1,0 +1,20 @@
+version: 2
+updates:
+  # npm packages: minor and patch updates bundled into one weekly PR.
+  # Major versions (e.g. Astro 7) still arrive as their own PRs.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  # GitHub Actions used by the workflow, checked monthly in one PR
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ['*']

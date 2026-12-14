@@ -195,7 +195,7 @@ Cloudflare passes HTML through (`cf-cache-status: DYNAMIC`). If something ever l
 
 ## robots.txt
 
-`public/robots.txt` ships with every deploy. It disallows crawling of `/nerds/`, blocks common AI training crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, PerplexityBot), and points crawlers at the sitemap. Edit it in the repo, not on the server: the next deploy overwrites the server copy.
+`public/robots.txt` ships with every deploy. It disallows crawling of `/nerds/` and points crawlers at the sitemap. AI training crawlers are blocked by Cloudflare's managed robots.txt, which Cloudflare prepends to this file at the edge. Edit it in the repo, not on the server: the next deploy overwrites the server copy.
 
 ---
 

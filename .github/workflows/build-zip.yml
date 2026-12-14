@@ -3,6 +3,10 @@ name: Build and publish
 on:
   push:
     branches: [main]
+  # Pull requests (including Dependabot's) get the same checks and build,
+  # but never publish to production
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -34,12 +38,14 @@ jobs:
           PUBLIC_COMMIT: ${{ github.sha }}
           PUBLIC_BUILD_TIME: ${{ steps.sd.outputs.built }}
       - run: install -m 755 .github/host-deploy.sh dist/host-deploy.sh
-      - uses: actions/upload-artifact@v4
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
         with:
           name: deploy_${{ steps.sd.outputs.stardate }}_${{ steps.sd.outputs.sha }}
           path: dist/
           retention-days: 7
-      - uses: peaceiris/actions-gh-pages@v4
+      - if: github.event_name != 'pull_request'
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist

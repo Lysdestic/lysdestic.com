@@ -18,7 +18,7 @@
 - [x] **Blog** — content collection, post and tag pages, RSS feed, drafts (dev only), first post
 - [x] **Astro 7 upgrade** — explicit `{' '}` where JSX whitespace compression would join words
 - [x] **Automate deploy** — CI publishes to `production`; `sitedeploy` on my local server deploys over SSH
-- [x] **Cloudflare** — www→root redirect, Always Use HTTPS, HSTS (6 months)
+- [x] **Cloudflare** — www→root redirect, Always Use HTTPS, HSTS (6 months), Web Analytics, DNSSEC
 - [x] **Email authentication** — SPF, DKIM and DMARC all pass (verified with mail-tester)
 - [x] **Remove `@fontsource/rokkitt`** — unused dependency removed
 - [x] **Caching** — `.htaccess` headers remove the need to purge

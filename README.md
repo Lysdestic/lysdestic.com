@@ -280,6 +280,8 @@ Cloudflare sits in front of the host. These settings live in the Cloudflare dash
 - **HSTS:** 6 months, subdomains off (keeps `*.home` out of it), preload off, no-sniff on.
 - **Redirect rule:** `https://www.*` → `https://${1}`, 301, query string preserved. `www.lysdestic.com` goes to `lysdestic.com`.
 - **Managed robots.txt:** blocks AI crawlers (see below).
+- **Web Analytics:** automatic setup; Cloudflare injects the beacon into HTML for real browsers. No code in this repo.
+- **DNSSEC:** on. Cloudflare signs the zone; the DS record (key tag 2371, algorithm 13, digest type 2) is set at the registrar, Squarespace → Domains → DNSSEC. If DNSSEC is ever disabled or the zone moves, remove the DS record at Squarespace **first**, or the domain stops resolving.
 
 ---
 

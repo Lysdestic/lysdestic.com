@@ -16,8 +16,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -39,7 +39,7 @@ jobs:
           PUBLIC_BUILD_TIME: ${{ steps.sd.outputs.built }}
       - run: install -m 755 .github/host-deploy.sh dist/host-deploy.sh
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deploy_${{ steps.sd.outputs.stardate }}_${{ steps.sd.outputs.sha }}
           path: dist/

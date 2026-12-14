@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /nerds/
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: PerplexityBot
+Disallow: /
+
+Sitemap: https://lysdestic.com/sitemap-index.xml

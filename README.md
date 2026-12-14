@@ -300,6 +300,8 @@ Mail for `lysdestic.com` is hosted on StackMail (20i). The DNS records live in C
 
 `public/robots.txt` ships with every deploy. It disallows crawling of `/nerds/` and points crawlers at the sitemap. AI training crawlers are blocked by Cloudflare's managed robots.txt, which Cloudflare prepends to this file at the edge. Edit it in the repo, not on the server: the next deploy overwrites the server copy.
 
+Because Cloudflare builds the served file, it sets its own cache header (`max-age=14400`, 4 hours) and the `.htaccess` no-cache rule does not apply to it. After changing robots.txt, deploy, then purge both caches in this order: StackCP → Edge Caching → Purge Everything, then Cloudflare → Caching → Configuration → Custom Purge → `https://lysdestic.com/robots.txt`. Purging Cloudflare first can refetch the stale copy from StackCDN.
+
 ---
 
 ## Dependencies of note

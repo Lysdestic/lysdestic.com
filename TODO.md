@@ -4,9 +4,8 @@
 
 - [ ] **Blog: finish the Hapaw fountain post** — `src/content/blog/hapaw-fountain-home-assistant.md`, remove `draft: true` when done
 - [ ] **Blog: finish the pedalboard post** — `src/content/blog/building-my-pedalboard.md`, remove `draft: true` when done
-- [ ] **Remove `@fontsource/rokkitt`** — unused dependency; the site uses system font stacks and nothing imports it
 - [ ] **Cloudflare Full (strict)** — needs a `lysdestic.com` certificate on the host first (Cloudflare Origin Certificate via StackCP SSL); the host currently serves only `*.stackcp.com`
-- [ ] **Email SPF and DMARC** — no TXT records yet for StackMail; anyone can spoof `@lysdestic.com` and mail may land in spam
+- [ ] **Tighten DMARC** — after about two weeks of reports showing only passes, change `p=none` to `p=quarantine`
 - [ ] **Cloudflare edge caching (optional)** — cache HTML at the edge and purge on deploy; only worth it if first-byte time matters
 - [ ] **Add more quotes to `quotes.ts`** — current pool is 11, more variety = better per-visit randomness
 
@@ -20,6 +19,8 @@
 - [x] **Astro 7 upgrade** — explicit `{' '}` where JSX whitespace compression would join words
 - [x] **Automate deploy** — CI publishes to `production`; `sitedeploy` on my local server deploys over SSH
 - [x] **Cloudflare** — www→root redirect, Always Use HTTPS, HSTS (6 months)
+- [x] **Email authentication** — SPF, DKIM and DMARC all pass (verified with mail-tester)
+- [x] **Remove `@fontsource/rokkitt`** — unused dependency removed
 - [x] **Caching** — `.htaccess` headers remove the need to purge
 - [x] **CI quality gate** — format check and build run on every push and pull request
 - [x] **Dependabot** — grouped minor/patch updates; PRs are checked by CI

@@ -283,6 +283,17 @@ Cloudflare sits in front of the host. These settings live in the Cloudflare dash
 
 ---
 
+## Email
+
+Mail for `lysdestic.com` is hosted on StackMail (20i). The DNS records live in Cloudflare, so anything StackCP generates must be copied there by hand:
+
+- **SPF:** `v=spf1 include:spf.stackmail.com a mx -all` (20i's documented record)
+- **DKIM:** selector `s1`, TXT at `s1._domainkey`, created in StackCP → Domainkeys (DKIM). If the key is ever regenerated, update Cloudflare right away or signed mail will fail.
+- **DMARC:** `v=DMARC1; p=none; rua=mailto:dmarc@lysdestic.com` (monitoring only; tighten to `p=quarantine` once reports show everything passing)
+- **Sending from Gmail:** SMTP `smtp.stackmail.com`, port 465 (SSL), signed in as the mailbox. Use the StackMail hostname, not `smtp.lysdestic.com`, or the certificate won't match.
+
+---
+
 ## robots.txt
 
 `public/robots.txt` ships with every deploy. It disallows crawling of `/nerds/` and points crawlers at the sitemap. AI training crawlers are blocked by Cloudflare's managed robots.txt, which Cloudflare prepends to this file at the edge. Edit it in the repo, not on the server: the next deploy overwrites the server copy.
@@ -298,7 +309,6 @@ Cloudflare sits in front of the host. These settings live in the Cloudflare dash
 | `@iconify-json/mdi`          | MDI icon set — interest icons on About page                                 |
 | `@iconify-json/simple-icons` | Simple Icons set — openSUSE, Star Trek icons on About page                  |
 | `@astrojs/sitemap`           | Generates the sitemap                                                       |
-| `@fontsource/rokkitt`        | Unused; slated for removal (see `TODO.md`)                                  |
 | `@astrojs/check`             | Astro + TypeScript diagnostics (`npm run check`)                            |
 | `typescript`                 | Type checker; held at 5.x until `@astrojs/check` supports 7                 |
 | `prettier`                   | Code formatting — run with `npm run format`                                 |

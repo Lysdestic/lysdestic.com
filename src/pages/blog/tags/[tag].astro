@@ -1,0 +1,40 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import PostList from '../../../components/astro/PostList.astro'
+import { getPosts, getTags, tagSlug } from '../../../lib/blog'
+
+export async function getStaticPaths() {
+    const posts = await getPosts()
+    return getTags(posts).map(({ slug, tag }) => ({
+        params: { tag: slug },
+        props: {
+            tag,
+            posts: posts.filter((p) =>
+                p.data.tags.some((t) => tagSlug(t) === slug),
+            ),
+        },
+    }))
+}
+
+const { tag, posts } = Astro.props
+---
+
+<Layout
+    includeHeading
+    subtitle={`#${tag}`}
+    description={`Posts tagged "${tag}".`}
+>
+    <article class="gradient-container">
+        <PostList posts={posts} />
+        <p class="back">
+            <a href="/blog/">All posts</a>
+        </p>
+    </article>
+</Layout>
+
+<style>
+    .back {
+        margin-top: 2rem;
+        font-size: 0.9rem;
+    }
+</style>

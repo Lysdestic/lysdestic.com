@@ -1,0 +1,154 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { render } from 'astro:content'
+import { formatDate, getPosts, tagSlug, type Post } from '../../lib/blog'
+
+export async function getStaticPaths() {
+    const posts = await getPosts()
+    return posts.map((post, i) => ({
+        params: { slug: post.id },
+        // Posts are newest first, so the next-older post is i + 1
+        props: { post, newer: posts[i - 1], older: posts[i + 1] },
+    }))
+}
+
+interface Props {
+    post: Post
+    newer?: Post
+    older?: Post
+}
+
+const { post, newer, older } = Astro.props
+const { Content } = await render(post)
+const { title, description, date, updated, tags, draft } = post.data
+---
+
+<Layout
+    includeHeading
+    subtitle={title}
+    description={description}
+    ogType="article"
+>
+    <article class="gradient-container" id="post-page">
+        <div class="post-meta">
+            <time datetime={date.toISOString()}>{formatDate(date)}</time>
+            {updated && (
+                <span class="updated">
+                    (updated{' '}
+                    <time datetime={updated.toISOString()}>
+                        {formatDate(updated)}
+                    </time>
+                    )
+                </span>
+            )}
+            {draft && <span class="draft">draft</span>}
+            {tags.map((tag) => (
+                <a class="tag" href={`/blog/tags/${tagSlug(tag)}/`}>
+                    {tag}
+                </a>
+            ))}
+        </div>
+        <div class="post-content">
+            <Content />
+        </div>
+        {(older || newer) && (
+            <nav class="post-nav" aria-label="More posts">
+                {older ? (
+                    <a class="older" href={`/blog/${older.id}/`}>
+                        ← {older.data.title}
+                    </a>
+                ) : (
+                    <span />
+                )}
+                {newer && (
+                    <a class="newer" href={`/blog/${newer.id}/`}>
+                        {newer.data.title} →
+                    </a>
+                )}
+            </nav>
+        )}
+        <p class="back">
+            <a href="/blog/">All posts</a>
+        </p>
+    </article>
+</Layout>
+
+<style>
+    .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.85rem;
+    }
+
+    .post-meta time,
+    .updated {
+        opacity: 0.75;
+        -webkit-text-fill-color: unset;
+    }
+
+    .post-content {
+        -webkit-text-fill-color: unset;
+        line-height: 1.7;
+    }
+
+    .post-content :global(h2),
+    .post-content :global(h3),
+    .post-content :global(h4) {
+        font-size: 1.4rem;
+        margin: 2rem 0 0.75rem;
+        padding: 0;
+        -webkit-text-fill-color: unset;
+    }
+
+    .post-content :global(img) {
+        max-width: 100%;
+        height: auto;
+        border-radius: 0.25rem;
+    }
+
+    .post-content :global(pre) {
+        padding: 1rem;
+        border-radius: 0.25rem;
+        overflow-x: auto;
+        font-size: 0.85rem;
+    }
+
+    .post-content :global(code) {
+        font-size: 0.9em;
+    }
+
+    .post-content :global(:not(pre) > code) {
+        padding: 0.1rem 0.3rem;
+        border-radius: 2px;
+        background: color-mix(in oklab, currentColor 12%, transparent);
+    }
+
+    .post-content :global(blockquote) {
+        margin: 1.5rem 0;
+        padding-left: 1rem;
+        border-left: 3px solid hsl(271, 44%, 63%);
+        font-style: italic;
+    }
+
+    .post-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+        font-size: 0.9rem;
+    }
+
+    .newer {
+        text-align: right;
+    }
+
+    .back {
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+    }
+</style>

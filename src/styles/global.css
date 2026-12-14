@@ -815,3 +815,39 @@ main {
         background: hsl(257deg 100% 8%);
     }
 }
+
+/* ============================================================
+   BLOG
+   ============================================================ */
+.tag,
+.draft {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+    border-radius: 999px;
+    text-decoration: none;
+    background-image: none;
+    animation: none;
+    -webkit-text-fill-color: unset;
+}
+
+.tag:hover,
+.tag:focus-visible {
+    border-color: hsl(271, 44%, 63%);
+}
+
+.draft {
+    border-style: dashed;
+    opacity: 0.7;
+}
+
+.blog-section-label {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: hsl(271, 44%, 63%);
+    -webkit-text-fill-color: hsl(271, 44%, 63%);
+    margin: 2.5rem 0 0.75rem;
+    padding: 0;
+}

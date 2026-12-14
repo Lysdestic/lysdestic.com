@@ -13,6 +13,7 @@ const {
     subtitle = 'Home',
     description = 'Bass Player in PDX',
     author = 'Lysdestic',
+    ogType = 'website',
 } = Astro.props
 
 const pageTitle = `${title} | ${subtitle}`
@@ -32,13 +33,19 @@ const ogImageUrl = new URL(ogImage.src, Astro.site)
         <meta name="color-scheme" content="light dark" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="canonical" href={canonical} />
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="Lysdestic.com Blog"
+            href="/rss.xml"
+        />
         <meta
             name="google-site-verification"
             content="7nZbmNnmMPm5le_BlBrJYhzxTEphw8W3bjfHhQhO2kk"
         />
 
         <!-- Link previews (Signal, Discord, Bluesky, etc.) -->
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content={ogType} />
         <meta property="og:site_name" content="Lysdestic.com" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={description} />

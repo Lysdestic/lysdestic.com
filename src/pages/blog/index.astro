@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import PostList from '../../components/astro/PostList.astro'
+import { getPosts, getTags } from '../../lib/blog'
+
+const posts = await getPosts()
+const tags = getTags(posts)
+---
+
+<Layout
+    includeHeading
+    subtitle="Blog"
+    description="Notes on music, gear, homelab tinkering, and whatever else."
+>
+    <article class="gradient-container" id="blog-page">
+        <p class="blog-intro">
+            Random musings. Infrequent updates. <a href="/rss.xml">RSS</a>
+        </p>
+        <PostList posts={posts} />
+        {tags.length > 0 && (
+            <>
+                <h3 class="blog-section-label">Tags</h3>
+                <div class="tag-cloud">
+                    {tags.map(({ slug, tag, count }) => (
+                        <a class="tag" href={`/blog/tags/${slug}/`}>
+                            {tag} ({count})
+                        </a>
+                    ))}
+                </div>
+            </>
+        )}
+    </article>
+</Layout>
+
+<style>
+    .blog-intro {
+        margin-top: 0;
+        font-style: italic;
+        -webkit-text-fill-color: unset;
+    }
+
+    .tag-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+</style>

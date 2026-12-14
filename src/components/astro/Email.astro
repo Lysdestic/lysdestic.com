@@ -3,8 +3,9 @@
   Formatting in this file has been ignored to remove trailing whitespace left by 
   the <address> tag. 
 */
+const { class: className } = Astro.props
 ---
 
-<address class="email-address">
+<address class:list={["email-address", className]}>
   <a href="mailto:admin@lysdestic.com" target="_blank" rel="noopener noreferrer" aria-label="Email Lysdestic at admin@lysdestic.com">
     <slot>admin@lysdestic.com</slot></a></address>

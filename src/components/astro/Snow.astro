@@ -18,6 +18,8 @@
     function startSnow(): void {
         const now = new Date()
         if (now.getMonth() !== 11) return // 11 = December
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+            return
 
         const canvas = document.createElement('canvas')
         canvas.setAttribute('aria-hidden', 'true')

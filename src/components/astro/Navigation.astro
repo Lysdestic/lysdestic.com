@@ -10,7 +10,7 @@
     <span></span>
 </button>
 
-<nav class="nav-drawer" id="nav-drawer" aria-hidden="true">
+<nav class="nav-drawer" id="nav-drawer" aria-label="Site" inert>
     <button class="nav-close" id="nav-close" aria-label="Close navigation">
         ✕
     </button>
@@ -57,8 +57,7 @@
                 document.body.style.overflow = ''
             }
             navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
-            navDrawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true')
-            navOverlay.setAttribute('aria-hidden', isOpen ? 'false' : 'true')
+            navDrawer.inert = !isOpen
             if (isOpen) {
                 navClose.focus()
                 return

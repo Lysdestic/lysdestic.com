@@ -9,7 +9,7 @@ import { gear } from '../data/gear'
         <section class="gear-grid">
             {gear.map((section) => (
                 <div class="gear-group">
-                    <h3>{section.title}</h3>
+                    <h2>{section.title}</h2>
                     <dl>
                         {section.items.map((item) => (
                             <>
@@ -35,7 +35,7 @@ import { gear } from '../data/gear'
         align-items: start;
     }
 
-    .gear-group h3 {
+    .gear-group h2 {
         font-size: 1rem;
         text-transform: uppercase;
         letter-spacing: 0.1em;

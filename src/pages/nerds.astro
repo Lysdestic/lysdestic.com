@@ -231,8 +231,7 @@ const repoUrl = 'https://github.com/Lysdestic/lysdestic.com'
     // Page load timing, read after the load event has finished
     const showTiming = () => {
         const nav = performance.getEntriesByType('navigation')[0] as
-            | PerformanceNavigationTiming
-            | undefined
+            PerformanceNavigationTiming | undefined
         if (!nav) return
         const ms = (v: number) => `${Math.round(v)} ms`
         set('ttfb', ms(nav.responseStart - nav.startTime))

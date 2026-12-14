@@ -1,0 +1,32 @@
+name: Build deploy zip
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Stardate
+        id: sd
+        run: |
+          SD=$(node -e "const e=new Date('1987-07-15T00:00:00Z');process.stdout.write(((((Date.now()-e.getTime())/1000/3155.76)+410000)/10).toFixed(1))")
+          echo "stardate=$SD" >> "$GITHUB_OUTPUT"
+          echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: npm run build
+        env:
+          PUBLIC_STARDATE: ${{ steps.sd.outputs.stardate }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deploy_${{ steps.sd.outputs.stardate }}_${{ steps.sd.outputs.sha }}
+          path: dist/
+          retention-days: 7

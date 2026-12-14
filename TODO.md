@@ -1,36 +1,30 @@
 # TODO
 
-## High Priority
+## Open
 
-- [ ] **Merge `newblogv6` into `main`** — blog is feature-complete and tested, ready to ship
-- [x] **`robots.txt`** — now lives in `public/robots.txt` and ships with every deploy (`/nerds/` disallow, AI crawler blocks, sitemap line)
-- [x] **Automate deploy** — CI builds to the `production` branch; `sitedeploy` on AGIMUS deploys over SSH; `.htaccess` cache headers remove the need to purge.
-- [x] **Fix siterev mismatch (`sitrev` vs `siterev`)** — footer text and `/nerds` parser disagree, causing fallback to `dev`
-- [ ] **Add CI quality gate** — build now runs on every push to `main`; still to add: format check (`prettier --check`) and running on PRs
-
-## Medium Priority
-
-- [x] **Delete `src/data/icons.ts`** — dead file, nothing imports it, references a `uil` icon set that isn't installed
-- [x] **Delete `src/components/astro/Project.astro`** — dead component, never used after projects page was removed
-- [ ] **Sitemap submission** — sitemap now generates at `/sitemap-index.xml`, submit to Google Search Console and Bing Webmaster Tools
-- [x] **Hamburger: close on nav link click** — drawer stays open after navigating, should auto-close
-- [x] **Hamburger: close on Escape key** — keyboard accessibility
-- [x] **Hamburger: only close on Escape when drawer is open** — avoid stealing focus when nav is already closed
-- [x] **VideoPlayer empty-state guard** — prevent `videos[0]` crash if list is empty
-- [x] **External links hardening** — use `rel="noopener noreferrer"` anywhere `target="_blank"` is used
-- [x] **Install `@astrojs/check` and add `npm run check`** — enable typed Astro checks in regular workflow
-
-## Low Priority / Nice to Have
-
-- [x] **CSS consolidation** — scoped `<style>` blocks scattered across `.astro` files. Astro's design encourages this pattern so it's not wrong, but shared patterns like `.quote-source`, `.salute`, `.tag`, `.interests` could move to `global.css`. Leave component-specific layout CSS in their files. Not urgent.
-- [x] **`about.astro` interest grid** — replaced table markup with semantic list cards and CSS grid for cleaner responsive behaviour
-- [ ] **Blog: write real first post** — delete `hello-world.md` and `second-post.md` test posts before going live
-- [ ] **Blog: tags on index page** — tags show on post pages but not on the blog index listing
-- [ ] **README** — update once blog merges to main (add blog section, update project structure and pages table)
-- [ ] **README wording fix (quotes behavior)** — docs say quote is chosen at build time, but it is currently randomized client-side
-- [x] **Run Prettier cleanup pass** — completed with `npm run format`; parser issue in `VideoPlayer.astro` was fixed so formatting can run cleanly
+- [ ] **Blog: finish the Hapaw fountain post** — `src/content/blog/hapaw-fountain-home-assistant.md`, remove `draft: true` when done
+- [ ] **Blog: finish the pedalboard post** — `src/content/blog/building-my-pedalboard.md`, remove `draft: true` when done
+- [ ] **Remove `@fontsource/rokkitt`** — unused dependency; the site uses system font stacks and nothing imports it
+- [ ] **Cloudflare SSL/TLS hardening** — Full (strict), Always Use HTTPS, HSTS (6 months, no subdomains, no preload)
+- [ ] **Cloudflare edge caching (optional)** — cache HTML at the edge and purge on deploy; only worth it if first-byte time matters
 - [ ] **Add more quotes to `quotes.ts`** — current pool is 11, more variety = better per-visit randomness
 
 ## Deferred
 
 - [ ] **Media page bio copy** — punchy rewrite deferred, current wording still the old placeholder
+
+## Done
+
+- [x] **Blog** — content collection, post and tag pages, RSS feed, drafts (dev only), first post
+- [x] **Astro 7 upgrade** — explicit `{' '}` where JSX whitespace compression would join words
+- [x] **Automate deploy** — CI publishes to `production`; `sitedeploy` on AGIMUS deploys over SSH
+- [x] **Caching** — `.htaccess` headers remove the need to purge
+- [x] **CI quality gate** — format check and build run on every push and pull request
+- [x] **Dependabot** — grouped minor/patch updates; PRs are checked by CI
+- [x] **Security headers** — nosniff, referrer policy, framing, permissions policy
+- [x] **Link previews** — Open Graph and Twitter tags with a generated portrait image
+- [x] **`robots.txt`** — ships from `public/robots.txt`
+- [x] **Search engines** — Google Search Console verified, sitemap submitted, Bing imported
+- [x] **Pages** — `/gear` added (linked from About), `/nerds` expanded with network and performance stats
+- [x] **Mobile overflow** — `main { overflow-x: clip }` stops the slide-in animation causing horizontal scroll
+- [x] **Earlier cleanup** — dead files removed, hamburger fixes, external link hardening, `npm run check`, Prettier pass, siterev fix

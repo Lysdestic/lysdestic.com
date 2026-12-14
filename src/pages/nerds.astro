@@ -158,7 +158,19 @@ const repoUrl = 'https://github.com/Lysdestic/lysdestic.com'
     else if (ua.includes('Safari')) browser = 'Safari'
 
     set('browser', browser)
-    set('platform', navigator.platform || 'Unknown')
+    const uaData = (
+        navigator as Navigator & { userAgentData?: { platform: string } }
+    ).userAgentData
+    let platform = uaData?.platform || 'Unknown'
+    if (platform === 'Unknown') {
+        if (/Android/.test(ua)) platform = 'Android'
+        else if (/iPhone|iPad|iPod/.test(ua)) platform = 'iOS'
+        else if (/Mac/.test(ua)) platform = 'macOS'
+        else if (/Win/.test(ua)) platform = 'Windows'
+        else if (/CrOS/.test(ua)) platform = 'ChromeOS'
+        else if (/Linux/.test(ua)) platform = 'Linux'
+    }
+    set('platform', platform)
     set('language', navigator.language)
     set('timezone', Intl.DateTimeFormat().resolvedOptions().timeZone)
     set('online', navigator.onLine ? 'Yes' : 'No')

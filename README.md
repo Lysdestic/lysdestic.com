@@ -1,6 +1,6 @@
 # lysdestic.com
 
-A personal landing page built with [Astro](https://astro.build). Hosted on shared cPanel hosting behind Cloudflare.
+A personal site and blog built with [Astro](https://astro.build). Hosted on The Hosting Folks (StackCP) behind Cloudflare.
 
 ![Homepage screenshot](docs/homepage.png)
 
@@ -8,13 +8,15 @@ A personal landing page built with [Astro](https://astro.build). Hosted on share
 
 ## Stack
 
-- **[Astro](https://astro.build) v6** — static site generator, outputs flat HTML/CSS/JS
+- **[Astro](https://astro.build) v7** — static site generator, outputs flat HTML/CSS/JS
+- **Astro content collections** — Markdown blog posts in `src/content/blog/`
+- **[@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)** — generates `/sitemap-index.xml`
 - **[astro-icon](https://github.com/natemoo-re/astro-icon)** with `@iconify-json/ion`, `@iconify-json/mdi`, `@iconify-json/simple-icons` — icon sets
-- **[@fontsource/albert-sans](https://fontsource.org/fonts/albert-sans)** and **[@fontsource/rokkitt](https://fontsource.org/fonts/rokkitt)** — self-hosted fonts
-- **Prettier** — code formatting
+- **System fonts** — Segoe UI/Tahoma/Verdana for body text, Georgia for headings; no web fonts are loaded
+- **Prettier** — code formatting, enforced in CI
 - **TypeScript** (strict) — via `astro/tsconfigs/strictest`
 - **[@astrojs/check](https://docs.astro.build/en/guides/typescript/#type-checking)** — typed diagnostics for `.astro` files and scripts
-- Deployed to **cPanel shared hosting** (The Hosting Folks), proxied through **Cloudflare**
+- **GitHub Actions** — builds every push; deployed to **StackCP** (The Hosting Folks) via `sitedeploy`, proxied through **Cloudflare**
 
 ---
 
@@ -22,14 +24,21 @@ A personal landing page built with [Astro](https://astro.build). Hosted on share
 
 ```
 src/
-  assets/           # Static assets (avatar, gifs)
+  assets/           # Images (portrait, avatar) and gifs
   components/
-    astro/          # Astro components (Header, Footer, LinkNewTab, Email, VideoPlayer, Navigation)
+    astro/          # Header, Footer, Navigation, LinkNewTab, Email, VideoPlayer,
+                    # PostList (blog listings), Snow (December snowfall)
+  content/
+    blog/           # Blog posts, one Markdown file each
+  content.config.ts # Blog collection schema
   data/             # Typed data files
     contactLinks.ts # Footer social/contact links
+    gear.ts         # Basses, amp, pedal chain, home setup for /gear
     mediaLinks.ts   # Band links on the Media page
     quotes.ts       # Reading quotes shown randomly on About page
     site.ts         # Site config (host, CDN)
+  lib/
+    blog.ts         # getPosts, getTags, tagSlug, formatDate
   layouts/
     Layout.astro    # Base layout wrapping all pages
   pages/            # One file per route
@@ -37,6 +46,12 @@ src/
     media.astro     # /media
     about.astro     # /about
     contact.astro   # /contact
+    gear.astro      # /gear (linked from About)
+    blog/
+      index.astro   # /blog
+      [slug].astro  # /blog/<post>
+      tags/[tag].astro # /blog/tags/<tag>
+    rss.xml.ts      # /rss.xml
     nerds.astro     # /nerds (hidden, not in nav)
     404.astro       # 404 page
   styles/
@@ -47,14 +62,19 @@ src/
 
 ## Pages
 
-| Page            | Route      | Notes                                                        |
-| --------------- | ---------- | ------------------------------------------------------------ |
-| Home            | `/`        | "Howdy" heading, gradient hero with intro text               |
-| Media           | `/media`   | "Music" heading + band links + VideoPlayer thumbnail cycling |
-| About           | `/about`   | "Interests" heading, icon grid, random reading quote         |
-| Contact         | `/contact` | Custom heading + LinkedIn/GitHub/email links                 |
-| Stats for Nerds | `/nerds`   | Hidden page — client/display/build stats, troubleshooting    |
-| 404             | `/404`     | Homer backing into bushes gif                                |
+| Page            | Route              | Notes                                                        |
+| --------------- | ------------------ | ------------------------------------------------------------ |
+| Home            | `/`                | "Howdy" heading, gradient hero with intro text               |
+| Media           | `/media`           | "Music" heading + band links + VideoPlayer thumbnail cycling |
+| About           | `/about`           | "Interests" heading, icon grid, random reading quote         |
+| Contact         | `/contact`         | Custom heading + LinkedIn/GitHub/email links                 |
+| Gear            | `/gear`            | Basses, amp, pedal chain and home setup, linked from About   |
+| Blog            | `/blog`            | Post list, tag cloud, RSS link                               |
+| Post            | `/blog/<slug>`     | Post with date, tags, newer/older links                      |
+| Tag             | `/blog/tags/<tag>` | Posts with that tag                                          |
+| RSS             | `/rss.xml`         | RSS 2.0 feed of published posts                              |
+| Stats for Nerds | `/nerds`           | Hidden page — client, display, build, network, performance   |
+| 404             | `/404`             | Homer backing into bushes gif                                |
 
 All pages use `Layout.astro`. Most pages use `includeHeading` with `subtitle` (subtitle becomes the `<h1>` and tab title), while pages can also render a custom `<h1>` directly when needed.
 
@@ -72,6 +92,7 @@ Everything lives in `src/styles/global.css`, organized into sections:
 - **Components** — `.gradient-container` (animated gradient text + LCARS left stripe), `.heading-name`, `.role`
 - **Responsive** — breakpoint at `600px`
 - **Dark mode** — `prefers-color-scheme: dark`
+- **Blog** — `.tag` chips, `.draft` badge, section labels
 
 ### LCARS accent
 
@@ -79,7 +100,19 @@ Everything lives in `src/styles/global.css`, organized into sections:
 
 ### Page animations
 
-On every page load, the `<h1>` fades in over 2s and the `.gradient-container` content block slides in subtly from the right over 1.5s.
+On every page load, the `<h1>` fades in over 2s and the `.gradient-container` content block slides in subtly from the right over 1.5s. `main` has `overflow-x: clip` so the slide-in can't cause horizontal scrolling on mobile.
+
+### Snow
+
+`Snow.astro` (included in `Layout.astro`) draws a light snowfall overlay. The date check runs in the visitor's browser, so it only snows in December, whenever the site was built.
+
+### Astro 7 whitespace
+
+Astro 7 compresses whitespace between text and tags like JSX does, so a line break before a link no longer becomes a space. Where a space must survive, write it explicitly:
+
+```astro
+You can reach me on <a href="...">GitHub</a>
+```
 
 ### Stardate / siterev
 
@@ -102,6 +135,7 @@ In local dev (`npm run dev`), `PUBLIC_STARDATE` is not set and the footer displa
 | File              | Purpose                                                                             |
 | ----------------- | ----------------------------------------------------------------------------------- |
 | `contactLinks.ts` | Social/contact links used in footer and contact page                                |
+| `gear.ts`         | Grouped label/value pairs rendered on `/gear`                                       |
 | `mediaLinks.ts`   | Band links and metadata for the media page                                          |
 | `quotes.ts`       | Reading quotes — one is picked client-side on page load and shown on the About page |
 | `site.ts`         | Site-level config: host provider name, CDN name                                     |
@@ -110,7 +144,35 @@ To add a quote, append an entry to `quotes.ts` with `text`, `source`, and `autho
 
 ---
 
+## Blog
+
+Posts live in `src/content/blog/` as Markdown. The filename becomes the URL (`hello-world.md` → `/blog/hello-world/`).
+
+```yaml
+---
+title: Hello, World
+description: One line for listings, RSS and link previews.
+date: 2026-12-14
+updated: 2026-12-20 # optional
+tags: [meta] # optional
+draft: true # optional; drafts show in `npm run dev` only
+---
+```
+
+- **Drafts** appear (with a badge) in `npm run dev`, but are left out of the build, RSS and sitemap.
+- **Tags** get their own page at `/blog/tags/<tag>/`, and the blog index shows a tag cloud with counts.
+- **RSS** at `/rss.xml` is built by hand in `src/pages/rss.xml.ts`, with no extra dependency.
+- Dates are formatted in UTC so a post's date doesn't shift by time zone.
+
+To publish a draft, remove `draft: true`, commit, push, and run `sitedeploy`.
+
+---
+
 ## Making changes
+
+### Updating gear
+
+Edit `src/data/gear.ts`. Each group renders as a section on `/gear` with label/value rows.
 
 ### Adding a social/contact link
 
@@ -150,7 +212,10 @@ npm run check     # astro/type diagnostics
 npm run build     # builds to dist/
 npm run preview   # preview the build locally
 npm run format    # run prettier across all files
+npm run format:check  # what CI runs; fails on unformatted files
 ```
+
+CI runs `npm ci`, `format:check` and the build on every push and pull request to `main`, so run `npm run format` before committing.
 
 ---
 
@@ -160,7 +225,7 @@ The site builds to static files via Astro and is hosted on The Hosting Folks (St
 
 ### How it works
 
-1. **Push to `main`.** GitHub Actions (`.github/workflows/build-zip.yml`) computes the stardate, builds the site, and:
+1. **Push to `main`.** GitHub Actions (`.github/workflows/build-zip.yml`) checks formatting, computes the stardate, builds the site, and:
     - uploads the build as a workflow artifact (kept 7 days, manual fallback), and
     - commits the build output to the `production` branch, along with `host-deploy.sh`.
 2. **Deploy to the host.** On AGIMUS, run:
@@ -169,7 +234,7 @@ The site builds to static files via Astro and is hosted on The Hosting Folks (St
 sitedeploy
 ```
 
-This SSHes into the host (`lysdestic-host` in `~/.ssh/config`), resets the Git clone at `~/repositories/lysdestic.com` to `origin/production`, and runs `host-deploy.sh`, which:
+This checks that the latest `production` build matches the latest `main` commit (use `sitedeploy --force` to skip that), SSHes into the host (`lysdestic-host` in `~/.ssh/config`), resets the Git clone at `~/repositories/lysdestic.com` to `origin/production`, and runs `host-deploy.sh`, which:
 
 - mirrors `_astro/` into `public_html/_astro/` (removing stale hashed assets), and
 - copies everything else into `public_html/` without deleting anything outside `_astro/`.
@@ -189,7 +254,20 @@ Cloudflare passes HTML through (`cf-cache-status: DYNAMIC`). If something ever l
 
 - `dist/` is gitignored — the build output only lives on the `production` branch.
 - Astro config uses `output: 'static'` (default) — no server process required on the host.
-- `public/.htaccess` also carries `ErrorDocument 404 /404.html`.
+- `public/.htaccess` also carries `ErrorDocument 404 /404.html` and the security headers below.
+- Pull requests (including Dependabot's) run the format check and build, but don't publish.
+
+### Security headers
+
+`public/.htaccess` sets `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`, `Content-Security-Policy: frame-ancestors 'self'`, and a `Permissions-Policy` that turns off camera, microphone, geolocation, payment and USB.
+
+---
+
+## SEO
+
+- **Canonical URL, Open Graph and Twitter tags** in `Layout.astro`. The preview image is the portrait, resized to a 640px JPEG at build time.
+- **Google Search Console** is verified via the `google-site-verification` meta tag in `Layout.astro`. Keep that tag. **Bing Webmaster Tools** was imported from Search Console.
+- **Sitemap** at `/sitemap-index.xml`, submitted to both.
 
 ---
 
@@ -207,9 +285,13 @@ Cloudflare passes HTML through (`cf-cache-status: DYNAMIC`). If something ever l
 | `@iconify-json/ion`          | Ion icon set — GitHub, LinkedIn, mail, Facebook, music note icons in footer |
 | `@iconify-json/mdi`          | MDI icon set — interest icons on About page                                 |
 | `@iconify-json/simple-icons` | Simple Icons set — openSUSE, Star Trek icons on About page                  |
-| `@fontsource/albert-sans`    | Body/UI font, self-hosted                                                   |
-| `@fontsource/rokkitt`        | Heading font, self-hosted                                                   |
+| `@astrojs/sitemap`           | Generates the sitemap                                                       |
+| `@fontsource/rokkitt`        | Unused; slated for removal (see `TODO.md`)                                  |
 | `@astrojs/check`             | Astro + TypeScript diagnostics (`npm run check`)                            |
-| `typescript`                 | Type checker used by Astro and `@astrojs/check`                             |
+| `typescript`                 | Type checker; held at 5.x until `@astrojs/check` supports 7                 |
 | `prettier`                   | Code formatting — run with `npm run format`                                 |
-| `prettier-plugin-astro`      | Enables Prettier to format `.astro` files                                   |
+| `prettier-plugin-astro`      | Enables Prettier to format `.astro` files (1.x follows Astro 7 whitespace)  |
+
+Dependabot (`.github/dependabot.yml`) opens weekly npm updates (minor and patch grouped into one PR) and monthly GitHub Actions updates.
+
+`npm audit` reports moderate issues in `css-what`, pulled in by `svgo`, which Astro and `astro-icon` use at build time. None of it ships to the site. Don't run `npm audit fix --force`; it downgrades packages.

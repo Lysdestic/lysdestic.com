@@ -16,6 +16,12 @@
             "options": {
                 "tabWidth": 2
             }
+        },
+        {
+            "files": "src/content/blog/*.md",
+            "options": {
+                "embeddedLanguageFormatting": "off"
+            }
         }
     ]
 }

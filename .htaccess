@@ -9,8 +9,8 @@ ErrorDocument 404 /404.html
   # Features the site never uses. The YouTube embed's features (fullscreen, autoplay, etc.) are left alone.
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
-  # HTML pages: always check with the server, so a deploy shows up immediately
-  <FilesMatch "\.html$">
+  # HTML pages, robots.txt and sitemaps: always check with the server, so a deploy shows up immediately
+  <FilesMatch "\.(html|txt|xml)$">
     Header set Cache-Control "no-cache"
     Header unset Expires
   </FilesMatch>

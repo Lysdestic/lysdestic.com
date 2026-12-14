@@ -53,8 +53,18 @@ import { quotes } from '../data/quotes'
                 <p class="quote-source" id="quote-source"></p>
             </li>
         </ul>
+        <p class="gear-link">
+            Curious what I play through? <a href="/gear/">My gear →</a>
+        </p>
     </article>
 </Layout>
+
+<style>
+    .gear-link {
+        text-align: center;
+        margin-top: 2rem;
+    }
+</style>
 
 <script define:vars={{ quotes }}>
     const q = quotes[Math.floor(Math.random() * quotes.length)]

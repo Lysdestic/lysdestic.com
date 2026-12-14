@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { gear } from '../data/gear'
+---
+
+<Layout subtitle="Gear">
+    <h1>Gear</h1>
+    <article class="gradient-container" id="gear-page">
+        <section class="gear-grid">
+            {
+                gear.map((section) => (
+                    <div class="gear-group">
+                        <h3>{section.title}</h3>
+                        <dl>
+                            {section.items.map((item) => (
+                                <>
+                                    <dt>{item.label}</dt>
+                                    <dd>{item.name}</dd>
+                                </>
+                            ))}
+                        </dl>
+                    </div>
+                ))
+            }
+        </section>
+        <p class="gear-back"><a href="/about/">← Back to About</a></p>
+    </article>
+</Layout>
+
+<style>
+    .gear-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .gear-group h3 {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: hsl(271, 44%, 63%);
+        -webkit-text-fill-color: hsl(271, 44%, 63%);
+        margin: 0 0 0.75rem;
+        padding: 0;
+    }
+
+    dl {
+        display: grid;
+        grid-template-columns: 4.5rem 1fr;
+        gap: 0.25rem 1rem;
+        margin: 0;
+    }
+
+    dt {
+        font-size: 0.8rem;
+        opacity: 0.6;
+        -webkit-text-fill-color: unset;
+    }
+
+    dd {
+        font-size: 0.8rem;
+        margin: 0;
+        font-family: monospace;
+        -webkit-text-fill-color: unset;
+    }
+
+    .gear-back {
+        margin-top: 2.5rem;
+    }
+</style>

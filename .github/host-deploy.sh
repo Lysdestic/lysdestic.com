@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash/sh
 set -e
 REPO="$(cd "$(dirname "$0")" && pwd)"
 DEST="$(cd "$REPO/../.." && pwd)/public_html"

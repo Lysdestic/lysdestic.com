@@ -9,6 +9,11 @@
 - [ ] **Cloudflare edge caching (optional)** — cache HTML at the edge and purge on deploy; only worth it if first-byte time matters
 - [ ] **Add more quotes to `quotes.ts`** — current pool is 11, more variety = better per-visit randomness
 
+## Someday
+
+- [ ] **Per-post link preview images** — generate an Open Graph image for each blog post at build time (post title in the site's style), so shared links look distinct
+- [ ] **Tag RSS feeds** — one feed per tag, e.g. `/blog/tags/<tag>/rss.xml`, alongside the main `/rss.xml`
+
 ## Deferred
 
 - [ ] **Media page bio copy** — punchy rewrite deferred, current wording still the old placeholder

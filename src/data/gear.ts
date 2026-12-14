@@ -13,11 +13,11 @@ export const gear: GearSection[] = [
         title: 'Basses',
         items: [
             { label: 'Growl', name: 'Rickenbacker 4003' },
-            { label: 'Nasty', name: 'Squier VM Jaguar' },
+            { label: 'Clank', name: 'Squier VM Jaguar' },
             { label: 'Thump', name: 'Squier Paranormal' },
             { label: 'Short', name: 'Squier Mustang' },
             { label: 'Violin', name: 'Hofner Ignition Pro' },
-            { label: 'Five', name: 'Ibanez SR405' },
+            { label: 'Fiver', name: 'Ibanez SR405' },
         ],
     },
     {

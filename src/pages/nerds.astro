@@ -6,6 +6,9 @@ import pkg from '../../package.json'
 
 const { email } = contactLinks
 const astroVersion = pkg.dependencies.astro.replace('^', '')
+const commit = import.meta.env.PUBLIC_COMMIT
+const builtAt = import.meta.env.PUBLIC_BUILD_TIME
+const repoUrl = 'https://github.com/Lysdestic/lysdestic.com'
 ---
 
 <Layout includeHeading subtitle=".nerdstats">
@@ -32,15 +35,52 @@ const astroVersion = pkg.dependencies.astro.replace('^', '')
                     <dt>Color Depth</dt><dd id="colordepth">—</dd>
                     <dt>Dark Mode</dt><dd id="darkmode">—</dd>
                     <dt>Touch</dt><dd id="touch">—</dd>
+                    <dt>Reduced Motion</dt><dd id="reducedmotion">—</dd>
                 </dl>
             </div>
             <div class="stat-group">
                 <h3>Build</h3>
                 <dl>
                     <dt>Siterev</dt><dd id="siterev">—</dd>
+                    <dt>Commit</dt>
+                    <dd>
+                        {
+                            commit ? (
+                                <a href={`${repoUrl}/commit/${commit}`}>
+                                    {commit.slice(0, 7)}
+                                </a>
+                            ) : (
+                                'dev'
+                            )
+                        }
+                    </dd>
+                    <dt>Built</dt>
+                    <dd id="builtat" data-built={builtAt ?? ''}>
+                        {builtAt ?? 'dev'}
+                    </dd>
                     <dt>Astro</dt><dd>{astroVersion}</dd>
                     <dt>Host</dt><dd>{siteConfig.host}</dd>
                     <dt>CDN</dt><dd>{siteConfig.cdn}</dd>
+                </dl>
+            </div>
+            <div class="stat-group">
+                <h3>Network</h3>
+                <dl>
+                    <dt>Edge</dt><dd id="edge">—</dd>
+                    <dt>HTTP</dt><dd id="http">—</dd>
+                    <dt>TLS</dt><dd id="tls">—</dd>
+                    <dt>Cloudflare</dt><dd id="cfcache">—</dd>
+                    <dt>StackCDN</dt><dd id="cdncache">—</dd>
+                    <dt>Connection</dt><dd id="connection">—</dd>
+                </dl>
+            </div>
+            <div class="stat-group">
+                <h3>Performance</h3>
+                <dl>
+                    <dt>First Byte</dt><dd id="ttfb">—</dd>
+                    <dt>DOM Ready</dt><dd id="domready">—</dd>
+                    <dt>Full Load</dt><dd id="fullload">—</dd>
+                    <dt>Transferred</dt><dd id="transfer">—</dd>
                 </dl>
             </div>
         </section>
@@ -49,8 +89,9 @@ const astroVersion = pkg.dependencies.astro.replace('^', '')
             <h3>Troubleshooting</h3>
             <p>
                 <strong>Site looks stale after deploy?</strong><br />
-                Clear your hosting provider's server cache first, then any CDN cache
-                in front of it. Server cache is usually the culprit.
+                Pages are served with <code>Cache-Control: no-cache</code>, so a
+                normal reload should show the latest build. Check the Siterev
+                and Commit above against the latest deploy.
             </p>
             <p>
                 <strong>Hard refresh</strong><br />
@@ -123,6 +164,89 @@ const astroVersion = pkg.dependencies.astro.replace('^', '')
             ? `Yes (${navigator.maxTouchPoints} points)`
             : 'No',
     )
+
+    set(
+        'reducedmotion',
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'Yes'
+            : 'No',
+    )
+
+    // Build time: show local time plus how long ago
+    const builtEl = document.getElementById('builtat')
+    const builtIso = builtEl?.dataset.built
+    if (builtEl && builtIso) {
+        const built = new Date(builtIso)
+        const mins = Math.round((Date.now() - built.getTime()) / 60000)
+        const ago =
+            mins < 60
+                ? `${mins}m ago`
+                : mins < 2880
+                  ? `${Math.round(mins / 60)}h ago`
+                  : `${Math.round(mins / 1440)}d ago`
+        builtEl.textContent = `${built.toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })} (${ago})`
+    }
+
+    // Edge location, HTTP and TLS versions from Cloudflare's trace endpoint
+    fetch('/cdn-cgi/trace', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.text() : Promise.reject()))
+        .then((text) => {
+            const t = Object.fromEntries(
+                text
+                    .trim()
+                    .split('\n')
+                    .map((line) => line.split('=') as [string, string]),
+            )
+            set('edge', t.colo ? `${t.colo}${t.loc ? ` (${t.loc})` : ''}` : '—')
+            set('http', t.http ?? '—')
+            set('tls', t.tls ?? '—')
+        })
+        .catch(() => set('edge', 'Not behind Cloudflare'))
+
+    // Cache status for a fresh request of this page
+    fetch(location.href, { method: 'HEAD', cache: 'no-store' })
+        .then((r) => {
+            set('cfcache', r.headers.get('cf-cache-status') ?? '—')
+            set('cdncache', r.headers.get('x-cdn-cache-status') ?? '—')
+        })
+        .catch(() => {})
+
+    // Network Information API (Chromium only)
+    const conn = (
+        navigator as Navigator & {
+            connection?: {
+                effectiveType?: string
+                downlink?: number
+                saveData?: boolean
+            }
+        }
+    ).connection
+    set(
+        'connection',
+        conn?.effectiveType
+            ? `${conn.effectiveType}${conn.downlink ? ` · ~${conn.downlink} Mbps` : ''}${conn.saveData ? ' · Save-Data' : ''}`
+            : 'Not reported',
+    )
+
+    // Page load timing, read after the load event has finished
+    const showTiming = () => {
+        const nav = performance.getEntriesByType('navigation')[0] as
+            | PerformanceNavigationTiming
+            | undefined
+        if (!nav) return
+        const ms = (v: number) => `${Math.round(v)} ms`
+        set('ttfb', ms(nav.responseStart - nav.startTime))
+        set('domready', ms(nav.domContentLoadedEventEnd - nav.startTime))
+        set('fullload', ms(nav.loadEventEnd - nav.startTime))
+        set(
+            'transfer',
+            nav.transferSize
+                ? `${(nav.transferSize / 1024).toFixed(1)} KB (HTML)`
+                : 'Cached / not reported',
+        )
+    }
+    if (document.readyState === 'complete') setTimeout(showTiming, 0)
+    else window.addEventListener('load', () => setTimeout(showTiming, 0))
 
     const siterevEl = document.querySelector('footer p')
     const match = siterevEl?.textContent?.match(/siterev[:\s]*([\d.]+)/)

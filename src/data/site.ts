@@ -1,4 +1,4 @@
 export const siteConfig = {
     host: 'The Hosting Folks',
-    cdn: 'Cloudflare',
+    cdn: 'Cloudflare + StackCDN',
 }

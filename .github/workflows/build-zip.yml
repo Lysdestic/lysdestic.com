@@ -26,10 +26,13 @@ jobs:
           SD=$(node -e "const e=new Date('1987-07-15T00:00:00Z');process.stdout.write(((((Date.now()-e.getTime())/1000/3155.76)+410000)/10).toFixed(1))")
           echo "stardate=$SD" >> "$GITHUB_OUTPUT"
           echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "built=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Build
         run: npm run build
         env:
           PUBLIC_STARDATE: ${{ steps.sd.outputs.stardate }}
+          PUBLIC_COMMIT: ${{ github.sha }}
+          PUBLIC_BUILD_TIME: ${{ steps.sd.outputs.built }}
       - run: install -m 755 .github/host-deploy.sh dist/host-deploy.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -41,4 +44,5 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: production
+          allow_empty_commit: true
           commit_message: 'siterev ${{ steps.sd.outputs.stardate }}'

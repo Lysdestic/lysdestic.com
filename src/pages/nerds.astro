@@ -17,70 +17,96 @@ const repoUrl = 'https://github.com/Lysdestic/lysdestic.com'
             <div class="stat-group">
                 <h3>Client</h3>
                 <dl>
-                    <dt>Browser</dt><dd id="browser">—</dd>
-                    <dt>Platform</dt><dd id="platform">—</dd>
-                    <dt>Language</dt><dd id="language">—</dd>
-                    <dt>Timezone</dt><dd id="timezone">—</dd>
-                    <dt>Online</dt><dd id="online">—</dd>
-                    <dt>Cookies</dt><dd id="cookies">—</dd>
-                    <dt>localStorage</dt><dd id="localstorage">—</dd>
+                    <dt>Browser</dt>
+                    <dd id="browser">—</dd>
+                    <dt>Platform</dt>
+                    <dd id="platform">—</dd>
+                    <dt>Language</dt>
+                    <dd id="language">—</dd>
+                    <dt>Timezone</dt>
+                    <dd id="timezone">—</dd>
+                    <dt>Online</dt>
+                    <dd id="online">—</dd>
+                    <dt>Cookies</dt>
+                    <dd id="cookies">—</dd>
+                    <dt>localStorage</dt>
+                    <dd id="localstorage">—</dd>
                 </dl>
             </div>
             <div class="stat-group">
                 <h3>Display</h3>
                 <dl>
-                    <dt>Screen</dt><dd id="screen">—</dd>
-                    <dt>Viewport</dt><dd id="viewport">—</dd>
-                    <dt>Pixel Ratio</dt><dd id="pixelratio">—</dd>
-                    <dt>Color Depth</dt><dd id="colordepth">—</dd>
-                    <dt>Dark Mode</dt><dd id="darkmode">—</dd>
-                    <dt>Touch</dt><dd id="touch">—</dd>
-                    <dt>Reduced Motion</dt><dd id="reducedmotion">—</dd>
+                    <dt>Screen</dt>
+                    <dd id="screen">—</dd>
+                    <dt>Viewport</dt>
+                    <dd id="viewport">—</dd>
+                    <dt>Pixel Ratio</dt>
+                    <dd id="pixelratio">—</dd>
+                    <dt>Color Depth</dt>
+                    <dd id="colordepth">—</dd>
+                    <dt>Dark Mode</dt>
+                    <dd id="darkmode">—</dd>
+                    <dt>Touch</dt>
+                    <dd id="touch">—</dd>
+                    <dt>Reduced Motion</dt>
+                    <dd id="reducedmotion">—</dd>
                 </dl>
             </div>
             <div class="stat-group">
                 <h3>Build</h3>
                 <dl>
-                    <dt>Siterev</dt><dd id="siterev">—</dd>
+                    <dt>Siterev</dt>
+                    <dd id="siterev">—</dd>
                     <dt>Commit</dt>
                     <dd>
-                        {
-                            commit ? (
-                                <a href={`${repoUrl}/commit/${commit}`}>
-                                    {commit.slice(0, 7)}
-                                </a>
-                            ) : (
-                                'dev'
-                            )
-                        }
+                        {commit ? (
+                            <a href={`${repoUrl}/commit/${commit}`}>
+                                {commit.slice(0, 7)}
+                            </a>
+                        ) : (
+                            'dev'
+                        )}
                     </dd>
                     <dt>Built</dt>
                     <dd id="builtat" data-built={builtAt ?? ''}>
                         {builtAt ?? 'dev'}
                     </dd>
-                    <dt>Astro</dt><dd>{astroVersion}</dd>
-                    <dt>Host</dt><dd>{siteConfig.host}</dd>
-                    <dt>CDN</dt><dd>{siteConfig.cdn}</dd>
+                    <dt>Astro</dt>
+                    <dd>{astroVersion}</dd>
+                    <dt>Host</dt>
+                    <dd>{siteConfig.host}</dd>
+                    <dt>CDN</dt>
+                    <dd>{siteConfig.cdn}</dd>
                 </dl>
             </div>
             <div class="stat-group">
                 <h3>Network</h3>
                 <dl>
-                    <dt>Edge</dt><dd id="edge">—</dd>
-                    <dt>HTTP</dt><dd id="http">—</dd>
-                    <dt>TLS</dt><dd id="tls">—</dd>
-                    <dt>Cloudflare</dt><dd id="cfcache">—</dd>
-                    <dt>StackCDN</dt><dd id="cdncache">—</dd>
-                    <dt>Connection</dt><dd id="connection">—</dd>
+                    <dt>Edge</dt>
+                    <dd id="edge">—</dd>
+                    <dt>HTTP</dt>
+                    <dd id="http">—</dd>
+                    <dt>TLS</dt>
+                    <dd id="tls">—</dd>
+                    <dt>Cloudflare</dt>
+                    <dd id="cfcache">—</dd>
+                    <dt>StackCDN</dt>
+                    <dd id="cdncache">—</dd>
+                    <dt>Connection</dt>
+                    <dd id="connection">—</dd>
                 </dl>
             </div>
             <div class="stat-group">
                 <h3>Performance</h3>
                 <dl>
-                    <dt>First Byte</dt><dd id="ttfb">—</dd>
-                    <dt>DOM Ready</dt><dd id="domready">—</dd>
-                    <dt>Full Load</dt><dd id="fullload">—</dd>
-                    <dt>Transferred</dt><dd id="transfer">—</dd>
+                    <dt>First Byte</dt>
+                    <dd id="ttfb">—</dd>
+                    <dt>DOM Ready</dt>
+                    <dd id="domready">—</dd>
+                    <dt>Full Load</dt>
+                    <dd id="fullload">—</dd>
+                    <dt>Transferred</dt>
+                    <dd id="transfer">—</dd>
                 </dl>
             </div>
         </section>
@@ -88,17 +114,21 @@ const repoUrl = 'https://github.com/Lysdestic/lysdestic.com'
         <section class="troubleshooting">
             <h3>Troubleshooting</h3>
             <p>
-                <strong>Site looks stale after deploy?</strong><br />
+                <strong>Site looks stale after deploy?</strong>
+                <br />
                 Pages are served with <code>Cache-Control: no-cache</code>, so a
                 normal reload should show the latest build. Check the Siterev
                 and Commit above against the latest deploy.
             </p>
             <p>
-                <strong>Hard refresh</strong><br />
-                Chrome/Firefox: <code>Ctrl+Shift+R</code> — bypasses browser cache.
+                <strong>Hard refresh</strong>
+                <br />
+                Chrome/Firefox: <code>Ctrl+Shift+R</code> — bypasses browser
+                cache.
             </p>
             <p>
-                <strong>Something broken?</strong><br />
+                <strong>Something broken?</strong>
+                <br />
                 <a href={email.link}>Report an issue</a>
             </p>
         </section>

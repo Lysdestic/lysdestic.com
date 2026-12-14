@@ -13,47 +13,45 @@ const hasVideos = videos.length > 0
 const firstVideo = videos[0]!
 ---
 
-{
-    hasVideos ? (
-        <div
-            class="video-player"
-            data-video-player
-            data-videos={JSON.stringify(videos)}
-        >
-            <div class="video-panel">
-                <iframe
-                    id="video-iframe"
-                    src={`https://www.youtube-nocookie.com/embed/${firstVideo.id}`}
-                    title={firstVideo.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen
-                />
-            </div>
-            <div class="video-thumbnails">
-                {videos.map((video, index) => (
-                    <button
-                        class={`thumb-btn ${index === 0 ? 'active' : ''}`}
-                        data-video-id={video.id}
-                        data-video-title={video.title}
-                        data-index={index}
-                        aria-label={`Play ${video.title}`}
-                    >
-                        <img
-                            src={`https://img.youtube.com/vi/${video.id}/mqdefault.jpg`}
-                            alt=""
-                            loading="lazy"
-                        />
-                        <div class="thumb-overlay">▶</div>
-                    </button>
-                ))}
-            </div>
+{hasVideos ? (
+    <div
+        class="video-player"
+        data-video-player
+        data-videos={JSON.stringify(videos)}
+    >
+        <div class="video-panel">
+            <iframe
+                id="video-iframe"
+                src={`https://www.youtube-nocookie.com/embed/${firstVideo.id}`}
+                title={firstVideo.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+            />
         </div>
-    ) : (
-        <div class="video-player video-player-empty" role="status">
-            Videos coming soon.
+        <div class="video-thumbnails">
+            {videos.map((video, index) => (
+                <button
+                    class={`thumb-btn ${index === 0 ? 'active' : ''}`}
+                    data-video-id={video.id}
+                    data-video-title={video.title}
+                    data-index={index}
+                    aria-label={`Play ${video.title}`}
+                >
+                    <img
+                        src={`https://img.youtube.com/vi/${video.id}/mqdefault.jpg`}
+                        alt=""
+                        loading="lazy"
+                    />
+                    <div class="thumb-overlay">▶</div>
+                </button>
+            ))}
         </div>
-    )
-}
+    </div>
+) : (
+    <div class="video-player video-player-empty" role="status">
+        Videos coming soon.
+    </div>
+)}
 
 <script is:inline>
     const player = document.querySelector('[data-video-player]')

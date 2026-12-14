@@ -7,23 +7,23 @@ import { gear } from '../data/gear'
     <h1>Gear</h1>
     <article class="gradient-container" id="gear-page">
         <section class="gear-grid">
-            {
-                gear.map((section) => (
-                    <div class="gear-group">
-                        <h3>{section.title}</h3>
-                        <dl>
-                            {section.items.map((item) => (
-                                <>
-                                    <dt>{item.label}</dt>
-                                    <dd>{item.name}</dd>
-                                </>
-                            ))}
-                        </dl>
-                    </div>
-                ))
-            }
+            {gear.map((section) => (
+                <div class="gear-group">
+                    <h3>{section.title}</h3>
+                    <dl>
+                        {section.items.map((item) => (
+                            <>
+                                <dt>{item.label}</dt>
+                                <dd>{item.name}</dd>
+                            </>
+                        ))}
+                    </dl>
+                </div>
+            ))}
         </section>
-        <p class="gear-back"><a href="/about/">← Back to About</a></p>
+        <p class="gear-back">
+            <a href="/about/">← Back to About</a>
+        </p>
     </article>
 </Layout>
 

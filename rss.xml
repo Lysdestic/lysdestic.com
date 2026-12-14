@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Lysdestic.com Blog</title>
+    <link>https://lysdestic.com/blog/</link>
+    <description>Notes on music, gear, homelab tinkering, and whatever else.</description>
+    <language>en-us</language>
+    <atom:link href="https://lysdestic.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hello, World</title>
+      <link>https://lysdestic.com/blog/hello-world/</link>
+      <guid isPermaLink="true">https://lysdestic.com/blog/hello-world/</guid>
+      <description>The obligatory first post.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <category>meta</category>
+    </item>
+  </channel>
+</rss>

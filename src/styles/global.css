@@ -203,6 +203,11 @@ address:active {
    COMPONENTS
    ============================================================ */
 
+/* Keep the content slide-in from widening the page on mobile */
+main {
+    overflow-x: clip;
+}
+
 /* LCARS gradient text + stripe */
 .gradient-container {
     background: linear-gradient(

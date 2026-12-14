@@ -91,7 +91,7 @@ The footer displays a build-time stardate using the TNG formula anchored to the 
 
 Reference: [trekguide.com/Stardates.htm](https://trekguide.com/Stardates.htm)
 
-The stardate is calculated once in `deploy.sh` at deploy time and passed to the Astro build as `PUBLIC_STARDATE`. `package.json` version is also set to the stardate on each deploy — an unorthodox but intentional versioning scheme that makes the version human-readable and traceable to a specific deploy moment.
+The stardate is calculated in CI at build time (see `.github/workflows/build-zip.yml`) and passed to the Astro build as `PUBLIC_STARDATE`. Each build on the `production` branch is committed as `siterev <stardate>`, so every deployed build is traceable to a stardate.
 
 In local dev (`npm run dev`), `PUBLIC_STARDATE` is not set and the footer displays `siterev dev` as a fallback.
 
@@ -154,40 +154,42 @@ npm run format    # run prettier across all files
 
 ---
 
-## Deploying to cPanel
+## Deploying
 
-This site builds to static files via Astro and is manually deployed to cPanel shared hosting.
+The site builds to static files via Astro and is hosted on The Hosting Folks (StackCP / 20i platform), proxied through Cloudflare.
 
-### Steps
+### How it works
 
-1. Make sure all changes are committed and pushed to `main`.
-2. Run the deploy script:
-
-```bash
-./deploy.sh
-```
-
-3. It will calculate the current stardate, write it to `package.json` as the version, build the site, and create a timestamped `.zip` in `deploy_upload/` (gitignored), named after the most recent commit message.
-4. Log into cPanel → **File Manager** → navigate to `public_html/`.
-5. Click **Upload**, select the `.zip`, then once uploaded, right-click it → **Extract** → extract into `public_html/`.
-6. Delete the `.zip` from the server after extracting.
-7. In cPanel, purge the host's cache.
-8. In Cloudflare, purge cache if still stale (Caching → Purge Everything, or via API).
-9. Commit the `package.json` version bump:
+1. **Push to `main`.** GitHub Actions (`.github/workflows/build-zip.yml`) computes the stardate, builds the site, and:
+    - uploads the build as a workflow artifact (kept 7 days, manual fallback), and
+    - commits the build output to the `production` branch, along with `host-deploy.sh`.
+2. **Deploy to the host.** On AGIMUS, run:
 
 ```bash
-git add package.json
-git commit -m "siterev $(node -p "require('./package.json').version")"
-git push
+sitedeploy
 ```
+
+This SSHes into the host (`lysdestic-host` in `~/.ssh/config`), resets the Git clone at `~/repositories/lysdestic.com` to `origin/production`, and runs `host-deploy.sh`, which:
+
+- mirrors `_astro/` into `public_html/_astro/` (removing stale hashed assets), and
+- copies everything else into `public_html/` without deleting anything outside `_astro/`.
+
+**Backup:** the StackCP panel's Git Version Control → `lysdestic.com` → **Deploy** button does the same thing (its Deployment Script is set to `host-deploy.sh`).
+
+### Caching
+
+No manual cache purge is needed. `public/.htaccess` sets:
+
+- **HTML:** `Cache-Control: no-cache`, so StackCDN and browsers always revalidate pages.
+- **Hashed build assets** (`_astro/*.<hash>.*`): `public, max-age=31536000, immutable`, which is safe because every build produces new filenames.
+
+Cloudflare passes HTML through (`cf-cache-status: DYNAMIC`). If something ever looks stale, StackCP → Edge Caching → **Purge Everything** still works.
 
 ### Notes
 
-- `deploy_upload/` is gitignored — zips never get committed.
-- `dist/` is also gitignored — the build output is never committed.
+- `dist/` is gitignored — the build output only lives on the `production` branch.
 - Astro config uses `output: 'static'` (default) — no server process required on the host.
-- The host (The Hosting Folks) runs its own cache layer. **Always purge there first** after deploying, before touching Cloudflare.
-- Cloudflare sits in front — if the host cache is clear but site still looks stale, purge Cloudflare too.
+- `public/.htaccess` also carries `ErrorDocument 404 /404.html`.
 
 ---
 

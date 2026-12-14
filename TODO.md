@@ -3,7 +3,7 @@
 ## High Priority
 
 - [ ] **Merge `newblogv6` into `main`** — blog is feature-complete and tested, ready to ship
-- [ ] **Create `robots.txt` on server** — manually create in `public_html/` on cPanel (not committed, lives outside build output). Template in README. Include `/nerds/` disallow and AI crawler blocks.
+- [x] **`robots.txt`** — now lives in `public/robots.txt` and ships with every deploy (`/nerds/` disallow, AI crawler blocks, sitemap line)
 - [x] **Automate deploy** — CI builds to the `production` branch; `sitedeploy` on AGIMUS deploys over SSH; `.htaccess` cache headers remove the need to purge.
 - [x] **Fix siterev mismatch (`sitrev` vs `siterev`)** — footer text and `/nerds` parser disagree, causing fallback to `dev`
 - [ ] **Add CI quality gate** — build now runs on every push to `main`; still to add: format check (`prettier --check`) and running on PRs

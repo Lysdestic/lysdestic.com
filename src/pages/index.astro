@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { Image } from 'astro:assets'
 import portrait from '../assets/images/portrait.png'
 ---
 
@@ -24,7 +25,14 @@ import portrait from '../assets/images/portrait.png'
             <p>Hi. 🖖</p>
         </div>
         <div class="portrait-wrap">
-            <img src={portrait.src} alt="" class="portrait" />
+            <Image
+                src={portrait}
+                alt=""
+                class="portrait"
+                widths={[320, 640]}
+                sizes="45vw"
+                loading="lazy"
+            />
         </div>
     </div>
 </Layout>

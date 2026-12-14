@@ -195,12 +195,7 @@ Cloudflare passes HTML through (`cf-cache-status: DYNAMIC`). If something ever l
 
 ## robots.txt
 
-A `robots.txt` is maintained in `public_html/` on the server (not committed to the repo since it lives outside the build output). It disallows crawling of `/nerds/` to keep the hidden stats page out of search indexes:
-
-```
-User-agent: *
-Disallow: /nerds/
-```
+`public/robots.txt` ships with every deploy. It disallows crawling of `/nerds/`, blocks common AI training crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, PerplexityBot), and points crawlers at the sitemap. Edit it in the repo, not on the server: the next deploy overwrites the server copy.
 
 ---
 

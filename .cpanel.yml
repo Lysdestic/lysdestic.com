@@ -1,6 +1,0 @@
----
-deployment:
-  tasks:
-    - export DEPLOYPATH=$HOME/public_html/
-    - /bin/rsync -a --delete ./_astro/ ${DEPLOYPATH}_astro/
-    - /bin/rsync -a --exclude=.git --exclude=.cpanel.yml ./ $DEPLOYPATH

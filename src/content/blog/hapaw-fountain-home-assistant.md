@@ -10,21 +10,21 @@ draft: true
 
 ## The fountain
 
-I've gone through several water fountains for the cats, and after some (unfortunately effective) social media marketing, I've got a new one: a [Hapaw P006](https://www.amazon.com/dp/B0HHHF6YM6). It's a 4 L "water-changing" fountain rather than a filter fountain. Clean water goes in a top-fill tank, and every 24 or 48 hours (or whenever you tell it to) it drains the bowl into a 3.5 L wastewater tank underneath and refills it with fresh water.
+We've gone through several water fountains for the cats, and after some (unfortunately effective) social media marketing, I picked a new one: a [Hapaw P006](https://www.amazon.com/dp/B0HHHF6YM6). It's a 4 L "water-changing" fountain rather than a filter fountain. Clean water goes in a top-fill tank, and every 24 or 48 hours (or whenever you tell it to) it drains the bowl into a 3.5 L wastewater tank underneath and refills it with fresh water.
 
 Believe it or not, the water changing (as opposed to recirculating) was only a secondary reason I bought it. The main draw was the off-chance it would work locally with Home Assistant.
 
-It comes with its own app, but I wanted it in Home Assistant instead, ideally without depending on anyone's cloud.
+It comes with its own app, but some light sleuthing before buying told me it was Tuya-based. Since I wanted it in Home Assistant, that was good news: it meant I could set it up without depending on anyone's cloud.
 
 ## Why local control
-
-The fountain's MAC address starts with `D0:82:EB`, which belongs to Tuya. So the Hapaw app is Tuya's platform with a different logo on it, and that's good news: Tuya devices can be controlled directly over your LAN once you have the device's local key.
 
 Local control means:
 
 - Home Assistant talks to the fountain directly, with no cloud round trip.
 - It keeps working if the vendor's servers go away.
 - Once it's set up, you can block the fountain from the internet entirely.
+
+Once it arrived, the fountain's MAC address confirmed it: it starts with `D0:82:EB`, which belongs to Tuya. So the Hapaw app is Tuya's platform with a different logo on it, and Tuya devices can be controlled directly over your LAN once you have the device's local key.
 
 ## Getting the device keys
 

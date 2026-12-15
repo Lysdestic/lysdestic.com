@@ -616,7 +616,15 @@ main {
     list-style: none;
     display: grid;
     gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    /* Fixed column counts so the six cards always form full rows (3x2, 2x3,
+       1x6); auto-fit gave 4 columns with fonts whose ch unit is wider. */
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media screen and (max-width: 800px) {
+    .interests {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 .interest-card {

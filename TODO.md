@@ -13,6 +13,7 @@
 
 - [ ] **Per-post link preview images** — generate an Open Graph image for each blog post at build time (post title in the site's style), so shared links look distinct
 - [ ] **Tag RSS feeds** — one feed per tag, e.g. `/blog/tags/<tag>/rss.xml`, alongside the main `/rss.xml`
+- [ ] **Blog pagination** — once the post list gets long, page `/blog` (and tag pages) with Astro's `paginate()`, about 10 posts per page
 
 ## Deferred
 

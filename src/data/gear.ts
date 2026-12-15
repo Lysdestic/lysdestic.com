@@ -24,8 +24,8 @@ export const gear: GearSection[] = [
         title: 'Amp',
         items: [
             { label: 'Head', name: 'Ampeg PF-500' },
-            { label: 'Cab', name: 'Ampeg PF-115HE' },
-            { label: 'Cab', name: 'GK Backline 410' },
+            { label: 'Cab 1', name: 'Ampeg PF-115HE' },
+            { label: 'Cab 2', name: 'GK Backline 410' },
         ],
     },
     {
@@ -37,11 +37,14 @@ export const gear: GearSection[] = [
             { label: 'Wah', name: '105Q Bass Wah' },
             { label: 'Fuzz', name: 'Arlington Fuzz' },
             { label: 'Fuzz', name: 'Sovtek Big Muff' },
-            { label: 'Drive', name: 'Bass Soul Food' },
+            {
+                label: 'Drive',
+                name: 'Current: MXR Dookie Drive. Soon...Bass Soul Food?',
+            },
             { label: 'EQ', name: 'Boss GEB-7' },
             { label: 'Chorus', name: 'Ampeg Liquifier' },
             { label: 'Volume', name: 'Volume (X) Mini' },
-            { label: 'Delay', name: 'EHX Canyon' },
+            { label: 'Delay', name: 'NONE. Soon...EHX Canyon?' },
             { label: 'DI', name: 'SansAmp Para Driver' },
         ],
     },

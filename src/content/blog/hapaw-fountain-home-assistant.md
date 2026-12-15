@@ -10,7 +10,7 @@ draft: true
 
 ## The fountain
 
-The cats got a new water fountain: a Hapaw P006. It's a 4 L "water-changing" fountain rather than a filter fountain. Clean water goes in a top-fill tank, and every 24 or 48 hours (or whenever you tell it to) it drains the bowl into a 3.5 L wastewater tank underneath and refills it with fresh water. No filters to replace, just two tanks to manage.
+The cats got a new water fountain: a Hapaw P006 <!-- add amazon link to cat filter text-->. It's a 4 L "water-changing" fountain rather than a filter fountain. Clean water goes in a top-fill tank, and every 24 or 48 hours (or whenever you tell it to) it drains the bowl into a 3.5 L wastewater tank underneath and refills it with fresh water. No filters to replace, just two tanks to manage.
 
 It comes with its own app, and I wanted it in Home Assistant instead, ideally without depending on anyone's cloud.
 

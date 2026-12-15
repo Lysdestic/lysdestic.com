@@ -171,19 +171,19 @@ automation:
           - condition: template
             value_template: "{{ 'restored' in result.stdout }}"
         then:
-          - action: homeassistant.reload_config_entry
-            target:
-              entity_id: "{{ integration_entities('tuya_local') | select('search', 'hapaw') | list }}"
           - action: persistent_notification.create
             data:
               title: Tuya Local
               message: "Custom device config restored after update: {{ result.stdout }}"
+          - action: homeassistant.reload_config_entry
+            target:
+              device_id: "{{ device_id('HAPAW Cat Fountain') }}"
 ```
 
 On every Home Assistant start:
 
 - **If the file is still in place** (a normal restart), it does nothing.
-- **If an update wiped it**, it copies the file back, reloads the fountain, and posts a notification saying so.
+- **If an update wiped it**, it copies the file back, posts a notification saying so, and reloads the fountain.
 
 To use it, save it as a file in your `packages` folder. That only works if packages are enabled in `configuration.yaml`:
 
@@ -192,7 +192,7 @@ homeassistant:
   packages: !include_dir_named packages
 ```
 
-If your fountain's entity names don't contain `hapaw`, change that word in the reload step to match.
+Change `HAPAW Cat Fountain` in the reload step to your fountain's device name. The reload targets the device rather than its entities on purpose: when the config file is missing at startup the fountain fails to set up, so its entities never load, but the device itself is still there to find. I tested this by deleting the file and restarting; the fountain came back on its own.
 
 ## What you get in Home Assistant
 

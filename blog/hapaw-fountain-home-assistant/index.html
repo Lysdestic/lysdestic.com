@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="ie=edge"><meta name="title" content="Lysdestic.com"><meta name="description" content="Local control of a Tuya-based Hapaw P006 fountain with Tuya Local: a custom device config, and a way to keep it through updates."><meta name="author" content="Lysdestic"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://lysdestic.com/blog/hapaw-fountain-home-assistant/"><link rel="alternate" type="application/rss+xml" title="Lysdestic.com Blog" href="/rss.xml"><meta name="google-site-verification" content="7nZbmNnmMPm5le_BlBrJYhzxTEphw8W3bjfHhQhO2kk"><!-- Link previews (Signal, Discord, Bluesky, etc.) --><meta property="og:type" content="article"><meta property="og:site_name" content="Lysdestic.com"><meta property="og:title" content="Lysdestic.com | Getting a Hapaw Pet Fountain into Home Assistant"><meta property="og:description" content="Local control of a Tuya-based Hapaw P006 fountain with Tuya Local: a custom device config, and a way to keep it through updates."><meta property="og:url" content="https://lysdestic.com/blog/hapaw-fountain-home-assistant/"><meta property="og:image" content="https://lysdestic.com/_astro/portrait.Cj_w7Otj_Z1jcYYy.jpg"><meta property="og:image:width" content="640"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Portrait of Lysdestic"><meta name="twitter:card" content="summary"><title>Lysdestic.com | Getting a Hapaw Pet Fountain into Home Assistant</title><style>.post-meta[data-astro-cid-zg7dkzxc]{flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1.5rem;font-size:.85rem;display:flex}.post-meta[data-astro-cid-zg7dkzxc] time[data-astro-cid-zg7dkzxc],.updated[data-astro-cid-zg7dkzxc]{opacity:.75;-webkit-text-fill-color:unset}.post-content[data-astro-cid-zg7dkzxc]{-webkit-text-fill-color:unset;line-height:1.7}.post-content[data-astro-cid-zg7dkzxc] h2,.post-content[data-astro-cid-zg7dkzxc] h3,.post-content[data-astro-cid-zg7dkzxc] h4{-webkit-text-fill-color:unset;margin:2.5rem 0 .75rem;padding:0;line-height:1.25}.post-content[data-astro-cid-zg7dkzxc] h2{border-bottom:1px solid color-mix(in oklab, currentColor 20%, transparent);padding-bottom:.3rem;font-size:1.75em}.post-content[data-astro-cid-zg7dkzxc] h3{font-size:1.35em}.post-content[data-astro-cid-zg7dkzxc] h4{font-size:1.1em}.post-content[data-astro-cid-zg7dkzxc] table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.9em;line-height:1.4}.post-content[data-astro-cid-zg7dkzxc] th,.post-content[data-astro-cid-zg7dkzxc] td{text-align:left;vertical-align:top;border:1px solid color-mix(in oklab, currentColor 25%, transparent);padding:.5rem .75rem}.post-content[data-astro-cid-zg7dkzxc] th{background:color-mix(in oklab, currentColor 10%, transparent)}.post-content[data-astro-cid-zg7dkzxc] tbody tr:nth-child(2n){background:color-mix(in oklab, currentColor 4%, transparent)}.post-content[data-astro-cid-zg7dkzxc] img{border-radius:.25rem;max-width:100%;height:auto}.post-content[data-astro-cid-zg7dkzxc] pre{border-radius:.25rem;padding:1rem;font-size:.85rem;overflow-x:auto}.post-content[data-astro-cid-zg7dkzxc] pre,.post-content[data-astro-cid-zg7dkzxc] pre *{-webkit-text-fill-color:currentColor}.post-content[data-astro-cid-zg7dkzxc] code{font-size:.9em}.post-content[data-astro-cid-zg7dkzxc] :not(pre)>code{background:color-mix(in oklab, currentColor 12%, transparent);border-radius:2px;padding:.1rem .3rem}.post-content[data-astro-cid-zg7dkzxc] blockquote{border-left:3px solid #a277ca;margin:1.5rem 0;padding-left:1rem;font-style:italic}.post-nav[data-astro-cid-zg7dkzxc]{border-top:1px solid color-mix(in oklab, currentColor 20%, transparent);justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.5rem;font-size:.9rem;display:flex}.newer[data-astro-cid-zg7dkzxc]{text-align:right}.back[data-astro-cid-zg7dkzxc]{margin-top:1.5rem;font-size:.9rem}
+</style><link rel="stylesheet" href="/_astro/Layout.2OITlGVn.css"></head><body><header class="site-header"><nav class="site-header-nav"><!-- <a href="/">
+      <Icon name="logo" aria-label="Go to homepage" />
+      <span class="link-text">Homepage</span>
+    </a> --><a href="/" class="avatar-link site-header-link" aria-label="Go to homepage"><img src="/_astro/avatar.CbTwSvQa_2ggJmS.webp" alt="Lysdestic home" loading="eager" decoding="async" width="64" height="64"></a><button class="hamburger" id="nav-toggle" aria-label="Open navigation menu" aria-controls="nav-drawer" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-drawer" id="nav-drawer" aria-label="Site" inert><button class="nav-close" id="nav-close" aria-label="Close navigation">✕</button><div class="nav-links"><a href="/">Home</a><a href="/media">Media</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div></nav><div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div><script type="module">var e=document.getElementById(`nav-toggle`),t=document.getElementById(`nav-drawer`),n=document.getElementById(`nav-overlay`),r=document.getElementById(`nav-close`);if(!(e instanceof HTMLButtonElement)||!(t instanceof HTMLElement)||!(n instanceof HTMLElement)||!(r instanceof HTMLButtonElement))console.warn(`Navigation elements not found`);else{let i=e,a=t,o=n,s=r,c=a.querySelectorAll(`.nav-links a`);function l(e,t={restoreFocus:!1}){a.classList.toggle(`open`,e),o.classList.toggle(`open`,e),document.body.style.overflow=`hidden`,e||(document.body.style.overflow=``),i.setAttribute(`aria-expanded`,e?`true`:`false`),a.inert=!e,e?s.focus():t.restoreFocus&&i.focus()}function u(e={restoreFocus:!0}){l(!1,e??{restoreFocus:!0})}function d(){l(!1,{restoreFocus:!1})}i.addEventListener(`click`,()=>{l(i.getAttribute(`aria-expanded`)!==`true`)}),s.addEventListener(`click`,()=>u()),o.addEventListener(`click`,()=>u()),c.forEach(e=>e.addEventListener(`click`,()=>u())),document.addEventListener(`keydown`,e=>{let t=i.getAttribute(`aria-expanded`)===`true`;e.key===`Escape`&&t&&u()}),window.addEventListener(`pageshow`,d),document.addEventListener(`astro:page-load`,d),d()}</script></nav></header><main><h1>Getting a Hapaw Pet Fountain into Home Assistant</h1><article class="gradient-container" id="post-page" data-astro-cid-zg7dkzxc><div class="post-meta" data-astro-cid-zg7dkzxc><time datetime="2026-12-14T00:00:00.000Z" data-astro-cid-zg7dkzxc>December 14, 2026</time><a class="tag" href="/blog/tags/homelab/" data-astro-cid-zg7dkzxc>homelab</a><a class="tag" href="/blog/tags/home-assistant/" data-astro-cid-zg7dkzxc>home assistant</a><a class="tag" href="/blog/tags/how-to/" data-astro-cid-zg7dkzxc>how-to</a></div><div class="post-content" data-astro-cid-zg7dkzxc><h2 id="the-fountain">The fountain</h2>
+<p>We’ve gone through several water fountains for the cats, and after some (unfortunately effective) social media marketing, I picked a new one: a <a href="https://www.amazon.com/dp/B0HHHF6YM6">Hapaw P006</a>. It’s a 4 L “water-changing” fountain rather than a filter fountain. Clean water goes in a top-fill tank, and every 24 or 48 hours (or whenever you tell it to) it drains the bowl into a 3.5 L wastewater tank underneath and refills it with fresh water.</p>
+<p>Believe it or not, the water changing (as opposed to recirculating) was only a secondary reason I bought it. The main draw was the off-chance it would work locally with Home Assistant.</p>
+<p>It comes with its own app, but some light sleuthing before buying told me it was Tuya-based. Since I wanted it in Home Assistant, that was good news: it meant I could set it up without depending on anyone’s cloud.</p>
+<h2 id="why-local-control">Why local control</h2>
+<p>Local control means:</p>
+<ul>
+<li>Home Assistant talks to the fountain directly, with no cloud round trip.</li>
+<li>It keeps working if the vendor’s servers go away.</li>
+<li>Once it’s set up, you can block the fountain from the internet entirely.</li>
+</ul>
+<p>Once it arrived, the fountain’s MAC address confirmed it: it starts with <code>D0:82:EB</code>, which belongs to Tuya. So the Hapaw app is Tuya’s platform with a different logo on it, and Tuya devices can be controlled directly over your LAN once you have the device’s local key.</p>
+<h2 id="getting-the-device-keys">Getting the device keys</h2>
+<p>The local key only shows up for devices on a Tuya Smart or Smart Life account, not on a rebranded app’s account. So the first step was moving the fountain over:</p>
+<ol>
+<li>Remove the fountain in the Hapaw app. It dropped straight back into pairing mode.</li>
+<li>Add it in Tuya Smart (or Smart Life) on 2.4 GHz Wi-Fi.</li>
+<li>Reserve its IP address in the router, so Home Assistant always finds it at the same place.</li>
+</ol>
+<p>Then I installed <a href="https://github.com/make-all/tuya-local">Tuya Local</a> from HACS. Its setup flow can log in to your Smart Life / Tuya Smart account with a QR code and fill in the device ID and local key for you, which saves a trip to Tuya’s developer portal.</p>
+<p>One more thing it needs is the protocol version, and auto-detection didn’t find it on my network. Asking the fountain directly with <a href="https://github.com/jasonacox/tinytuya">tinytuya</a> at each version settled it: the version that answers with data is the right one. Mine is 3.5.</p>
+<p>Keep the key private. Anyone with it on your network can control the device. Also, re-pairing the fountain generates a new key, so after any reset you’ll need to fetch it again.</p>
+<h2 id="tuya-local-config">Tuya Local config</h2>
+<p>Tuya Local recognizes devices by matching what they report against its library of device configs. It had a config for Hapaw’s older P002 fountain, but not for the P006, so it offered a “best match” of an LED strip, which would have given me a light switch that turns the pump on and off.</p>
+<p>So I wrote a config. The fountain reports seven data points (DPs) locally. To work out what each one does, I changed one setting in the app at a time and watched which value changed:</p>
+<table>
+<thead>
+<tr>
+<th>DP</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>“Master switch” in Tuya’s data model; does nothing visible on this unit</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Activation mode: always on, or motion-activated</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Water change interval: 24 h or 48 h</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Wastewater tank: OK or full</td>
+</tr>
+<tr>
+<td>105</td>
+<td>Clean water tank: OK or low</td>
+</tr>
+<tr>
+<td>106</td>
+<td>Change water now</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Clean tank in place</td>
+</tr>
+</tbody>
+</table>
+<p>Here’s the config. Save it as <code>hapaw_p006_petfountain.yaml</code> in <code>config/custom_components/tuya_local/devices/</code>, restart Home Assistant, and add the fountain in Tuya Local. It shows up as “Water-changing pet fountain”.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Water-changing pet fountain</span></span>
+<span class="line"><span style="color:#85E89D">products</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">yazhx2xyozyvtwey</span></span>
+<span class="line"><span style="color:#85E89D">    manufacturer</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Hapaw</span></span>
+<span class="line"><span style="color:#85E89D">    model</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">P006</span></span>
+<span class="line"><span style="color:#85E89D">entities</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">entity</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">switch</span></span>
+<span class="line"><span style="color:#85E89D">    name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Power</span></span>
+<span class="line"><span style="color:#85E89D">    icon</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"mdi:paw"</span></span>
+<span class="line"><span style="color:#85E89D">    category</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">config</span></span>
+<span class="line"><span style="color:#85E89D">    hidden</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#85E89D">    dps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span></span>
+<span class="line"><span style="color:#85E89D">        type</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">boolean</span></span>
+<span class="line"><span style="color:#85E89D">        name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">switch</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">entity</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">select</span></span>
+<span class="line"><span style="color:#85E89D">    translation_key</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">activation_mode</span></span>
+<span class="line"><span style="color:#85E89D">    category</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">config</span></span>
+<span class="line"><span style="color:#85E89D">    dps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span></span>
+<span class="line"><span style="color:#85E89D">        type</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">string</span></span>
+<span class="line"><span style="color:#85E89D">        name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">option</span></span>
+<span class="line"><span style="color:#85E89D">        mapping</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">dps_val</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">normal</span></span>
+<span class="line"><span style="color:#85E89D">            value</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">normal</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">dps_val</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">pir</span></span>
+<span class="line"><span style="color:#85E89D">            value</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">motion</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">entity</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">select</span></span>
+<span class="line"><span style="color:#85E89D">    name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Water change interval</span></span>
+<span class="line"><span style="color:#85E89D">    icon</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"mdi:water-sync"</span></span>
+<span class="line"><span style="color:#85E89D">    category</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">config</span></span>
+<span class="line"><span style="color:#85E89D">    dps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">102</span></span>
+<span class="line"><span style="color:#85E89D">        type</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">string</span></span>
+<span class="line"><span style="color:#85E89D">        name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">option</span></span>
+<span class="line"><span style="color:#85E89D">        mapping</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">dps_val</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"24"</span></span>
+<span class="line"><span style="color:#85E89D">            value</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"24h"</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">dps_val</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"48"</span></span>
+<span class="line"><span style="color:#85E89D">            value</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"48h"</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">entity</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">binary_sensor</span></span>
+<span class="line"><span style="color:#85E89D">    name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Wastewater tank</span></span>
+<span class="line"><span style="color:#85E89D">    translation_key</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">tank_full</span></span>
+<span class="line"><span style="color:#85E89D">    dps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">104</span></span>
+<span class="line"><span style="color:#85E89D">        type</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">string</span></span>
+<span class="line"><span style="color:#85E89D">        name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sensor</span></span>
+<span class="line"><span style="color:#85E89D">        mapping</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">dps_val</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">man</span></span>
+<span class="line"><span style="color:#85E89D">            value</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">dps_val</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">bu_man</span></span>
+<span class="line"><span style="color:#85E89D">            value</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">entity</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">binary_sensor</span></span>
+<span class="line"><span style="color:#85E89D">    name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Clean water tank</span></span>
+<span class="line"><span style="color:#85E89D">    translation_key</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">tank_empty</span></span>
+<span class="line"><span style="color:#85E89D">    dps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">105</span></span>
+<span class="line"><span style="color:#85E89D">        type</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">string</span></span>
+<span class="line"><span style="color:#85E89D">        name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sensor</span></span>
+<span class="line"><span style="color:#85E89D">        mapping</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">dps_val</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">low</span></span>
+<span class="line"><span style="color:#85E89D">            value</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">dps_val</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">high</span></span>
+<span class="line"><span style="color:#85E89D">            value</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">entity</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">button</span></span>
+<span class="line"><span style="color:#85E89D">    name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Change water</span></span>
+<span class="line"><span style="color:#85E89D">    icon</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"mdi:water-sync"</span></span>
+<span class="line"><span style="color:#85E89D">    dps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">106</span></span>
+<span class="line"><span style="color:#85E89D">        type</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">boolean</span></span>
+<span class="line"><span style="color:#85E89D">        name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">button</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">entity</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">binary_sensor</span></span>
+<span class="line"><span style="color:#85E89D">    name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Clean tank removed</span></span>
+<span class="line"><span style="color:#85E89D">    class</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">problem</span></span>
+<span class="line"><span style="color:#85E89D">    dps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">108</span></span>
+<span class="line"><span style="color:#85E89D">        type</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">string</span></span>
+<span class="line"><span style="color:#85E89D">        name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sensor</span></span>
+<span class="line"><span style="color:#85E89D">        mapping</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">dps_val</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"ON"</span></span>
+<span class="line"><span style="color:#85E89D">            value</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">value</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span></code></pre>
+<p>The product ID (<code>yazhx2xyozyvtwey</code>) is how Tuya Local recognizes the device. If yours reports a different one, the config won’t be offered automatically.</p>
+<h2 id="surviving-tuya-local-updates">Surviving Tuya Local updates</h2>
+<p>The catch with a custom config: <strong>HACS replaces the whole Tuya Local folder on every update.</strong> The file disappears, and the fountain goes unavailable after the next update. The real fix is getting the config included upstream, but new-device submissions there were paused when I wrote this.</p>
+<p>So I keep a master copy outside the integration’s folder, in <code>config/tuya_local_custom/</code>, and have Home Assistant put it back on startup. This package adds a shell command and an automation:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">shell_command</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  restore_tuya_local_custom</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">&gt;-</span></span>
+<span class="line"><span style="color:#9ECBFF">    for f in /config/tuya_local_custom/*.yaml; do</span></span>
+<span class="line"><span style="color:#9ECBFF">    d=/config/custom_components/tuya_local/devices/$(basename "$f");</span></span>
+<span class="line"><span style="color:#9ECBFF">    [ -f "$d" ] || { cp "$f" "$d" &amp;&amp; echo "restored $(basename "$f")"; };</span></span>
+<span class="line"><span style="color:#9ECBFF">    done; true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">automation</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">tuya_local_custom_restore</span></span>
+<span class="line"><span style="color:#85E89D">    alias</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Tuya Local - restore custom device configs</span></span>
+<span class="line"><span style="color:#85E89D">    mode</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">single</span></span>
+<span class="line"><span style="color:#85E89D">    triggers</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">trigger</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">homeassistant</span></span>
+<span class="line"><span style="color:#85E89D">        event</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">start</span></span>
+<span class="line"><span style="color:#85E89D">    actions</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">action</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">shell_command.restore_tuya_local_custom</span></span>
+<span class="line"><span style="color:#85E89D">        response_variable</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">result</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">if</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">condition</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">template</span></span>
+<span class="line"><span style="color:#85E89D">            value_template</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"{{ 'restored' in result.stdout }}"</span></span>
+<span class="line"><span style="color:#85E89D">        then</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">action</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">persistent_notification.create</span></span>
+<span class="line"><span style="color:#85E89D">            data</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">              title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Tuya Local</span></span>
+<span class="line"><span style="color:#85E89D">              message</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Custom device config restored after update: {{ result.stdout }}"</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">action</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">homeassistant.reload_config_entry</span></span>
+<span class="line"><span style="color:#85E89D">            target</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">              device_id</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"{{ device_id('HAPAW Cat Fountain') }}"</span></span></code></pre>
+<p>On every Home Assistant start:</p>
+<ul>
+<li><strong>If the file is still in place</strong> (a normal restart), it does nothing.</li>
+<li><strong>If an update wiped it</strong>, it copies the file back, posts a notification saying so, and reloads the fountain.</li>
+</ul>
+<p>To use it, save it as a file in your <code>packages</code> folder. That only works if packages are enabled in <code>configuration.yaml</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">homeassistant</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  packages</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">!include_dir_named</span><span style="color:#9ECBFF"> packages</span></span></code></pre>
+<p>Change <code>HAPAW Cat Fountain</code> in the reload step to your fountain’s device name. The reload targets the device rather than its entities on purpose: when the config file is missing at startup the fountain fails to set up, so its entities never load, but the device itself is still there to find. I tested this by deleting the file and restarting; the fountain came back on its own.</p>
+<h2 id="what-you-get-in-home-assistant">What you get in Home Assistant</h2>
+<ul>
+<li><strong>Activation mode:</strong> always on, or motion</li>
+<li><strong>Water change interval:</strong> 24 h or 48 h</li>
+<li><strong>Change water</strong> button</li>
+<li><strong>Clean water tank:</strong> OK / low</li>
+<li><strong>Wastewater tank:</strong> OK / full</li>
+<li><strong>Clean tank removed:</strong> problem sensor</li>
+</ul>
+<p>A few things I found while testing:</p>
+<ul>
+<li><strong>Wastewater full is only checked when a drain starts.</strong> I filled the waste tank by hand until it overflowed, and it still said OK until I triggered a water change. In normal use the tank only fills from drains, so it works out, but it won’t notice water you pour in yourself.</li>
+<li><strong>Clean water low</strong> and <strong>tank removed</strong> update right away.</li>
+<li>The fountain has a backup battery, but it doesn’t report battery level locally.</li>
+</ul>
+<h2 id="next-up">Next up</h2>
+<p>The point of all this is to not find out from a cat that the fountain is empty. Alerts for low clean water, a full wastewater tank and a missing clean tank are next, and they’ll get a post of their own.</p>
+</div><nav class="post-nav" aria-label="More posts" data-astro-cid-zg7dkzxc><a class="older" href="/blog/hello-world/" data-astro-cid-zg7dkzxc>← Hello, World</a></nav><p class="back" data-astro-cid-zg7dkzxc><a href="/blog/" data-astro-cid-zg7dkzxc>All posts</a></p></article></main><footer class="site-footer"><p>Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="link-new-tab">Astro</a> by Lysdestic in Portland, OR<br>siterev: 80420.0</p><div class="contacts-container"><a href="https://www.last.fm/user/lysdestic" target="_blank" rel="noopener noreferrer" class="link-new-tab" aria-label="Lysdestic on Last.fm"><svg width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" data-icon="ion:musical-notes"><symbol id="ai:ion:musical-notes"><path fill="currentColor" d="M421.84 37.37a25.86 25.86 0 0 0-22.6-4.46L199.92 86.49A32.3 32.3 0 0 0 176 118v226c0 6.74-4.36 12.56-11.11 14.83l-.12.05l-52 18C92.88 383.53 80 402 80 423.91a55.54 55.54 0 0 0 23.23 45.63A54.78 54.78 0 0 0 135.34 480a55.8 55.8 0 0 0 17.75-2.93l.38-.13l21.84-7.94A47.84 47.84 0 0 0 208 423.91v-212c0-7.29 4.77-13.21 12.16-15.07l.21-.06L395 150.14a4 4 0 0 1 5 3.86v141.93c0 6.75-4.25 12.38-11.11 14.68l-.25.09l-50.89 18.11A49.09 49.09 0 0 0 304 375.92a55.67 55.67 0 0 0 23.23 45.8a54.63 54.63 0 0 0 49.88 7.35l.36-.12l21.84-7.95A47.83 47.83 0 0 0 432 375.92V58a25.74 25.74 0 0 0-10.16-20.63"/></symbol><use href="#ai:ion:musical-notes"></use></svg></a><a href="https://www.facebook.com/lysdestic" target="_blank" rel="noopener noreferrer" class="link-new-tab" aria-label="Lysdestic on Facebook"><svg width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" data-icon="ion:logo-facebook"><symbol id="ai:ion:logo-facebook"><path fill="currentColor" fill-rule="evenodd" d="M480 257.35c0-123.7-100.3-224-224-224s-224 100.3-224 224c0 111.8 81.9 204.47 189 221.29V322.12h-56.89v-64.77H221V208c0-56.13 33.45-87.16 84.61-87.16c24.51 0 50.15 4.38 50.15 4.38v55.13H327.5c-27.81 0-36.51 17.26-36.51 35v42h62.12l-9.92 64.77H291v156.54c107.1-16.81 189-109.48 189-221.31"/></symbol><use href="#ai:ion:logo-facebook"></use></svg></a><a href="https://github.com/lysdestic" target="_blank" rel="noopener noreferrer" class="link-new-tab" aria-label="Lysdestic on GitHub"><svg width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" data-icon="ion:logo-github"><symbol id="ai:ion:logo-github"><path fill="currentColor" d="M256 32C132.3 32 32 134.9 32 261.7c0 101.5 64.2 187.5 153.2 217.9a17.6 17.6 0 0 0 3.8.4c8.3 0 11.5-6.1 11.5-11.4c0-5.5-.2-19.9-.3-39.1a102.4 102.4 0 0 1-22.6 2.7c-43.1 0-52.9-33.5-52.9-33.5c-10.2-26.5-24.9-33.6-24.9-33.6c-19.5-13.7-.1-14.1 1.4-14.1h.1c22.5 2 34.3 23.8 34.3 23.8c11.2 19.6 26.2 25.1 39.6 25.1a63 63 0 0 0 25.6-6c2-14.8 7.8-24.9 14.2-30.7c-49.7-5.8-102-25.5-102-113.5c0-25.1 8.7-45.6 23-61.6c-2.3-5.8-10-29.2 2.2-60.8a18.6 18.6 0 0 1 5-.5c8.1 0 26.4 3.1 56.6 24.1a208.2 208.2 0 0 1 112.2 0c30.2-21 48.5-24.1 56.6-24.1a18.6 18.6 0 0 1 5 .5c12.2 31.6 4.5 55 2.2 60.8c14.3 16.1 23 36.6 23 61.6c0 88.2-52.4 107.6-102.3 113.3c8 7.1 15.2 21.1 15.2 42.5c0 30.7-.3 55.5-.3 63c0 5.4 3.1 11.5 11.4 11.5a19.4 19.4 0 0 0 4-.4C415.9 449.2 480 363.1 480 261.7C480 134.9 379.7 32 256 32"/></symbol><use href="#ai:ion:logo-github"></use></svg></a><a href="https://www.linkedin.com/in/twilsonpdx/" target="_blank" rel="noopener noreferrer" class="link-new-tab" aria-label="Lysdestic on LinkedIn"><svg width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" data-icon="ion:logo-linkedin"><symbol id="ai:ion:logo-linkedin"><path fill="currentColor" d="M444.17 32H70.28C49.85 32 32 46.7 32 66.89v374.72C32 461.91 49.85 480 70.28 480h373.78c20.54 0 35.94-18.21 35.94-38.39V66.89C480.12 46.7 464.6 32 444.17 32m-273.3 373.43h-64.18V205.88h64.18ZM141 175.54h-.46c-20.54 0-33.84-15.29-33.84-34.43c0-19.49 13.65-34.42 34.65-34.42s33.85 14.82 34.31 34.42c-.01 19.14-13.31 34.43-34.66 34.43m264.43 229.89h-64.18V296.32c0-26.14-9.34-44-32.56-44c-17.74 0-28.24 12-32.91 23.69c-1.75 4.2-2.22 9.92-2.22 15.76v113.66h-64.18V205.88h64.18v27.77c9.34-13.3 23.93-32.44 57.88-32.44c42.13 0 74 27.77 74 87.64Z"/></symbol><use href="#ai:ion:logo-linkedin"></use></svg></a><a href="mailto:admin@lysdestic.com" target="_blank" rel="noopener noreferrer" class="link-new-tab" aria-label="Email Lysdestic"><svg width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" data-icon="ion:mail"><symbol id="ai:ion:mail"><path fill="currentColor" d="M424 80H88a56.06 56.06 0 0 0-56 56v240a56.06 56.06 0 0 0 56 56h336a56.06 56.06 0 0 0 56-56V136a56.06 56.06 0 0 0-56-56m-14.18 92.63l-144 112a16 16 0 0 1-19.64 0l-144-112a16 16 0 1 1 19.64-25.26L256 251.73l134.18-104.36a16 16 0 0 1 19.64 25.26"/></symbol><use href="#ai:ion:mail"></use></svg></a></div></footer><script type="module">function e(){if(new Date().getMonth()!==11||window.matchMedia(`(prefers-reduced-motion: reduce)`).matches)return;let e=document.createElement(`canvas`);e.setAttribute(`aria-hidden`,`true`),Object.assign(e.style,{position:`fixed`,inset:`0`,width:`100%`,height:`100%`,pointerEvents:`none`,zIndex:`9999`});let t=e.getContext(`2d`);if(!t)return;let n=t;document.body.appendChild(e);let r=0,i=0,a=[];function o(e){return{x:Math.random()*r,y:e?Math.random()*i:-10,r:Math.random()*2.5+1,speed:Math.random()*.6+.4,drift:Math.random()*.6-.3,phase:Math.random()*Math.PI*2,opacity:Math.random()*.5+.4}}function s(){let t=window.devicePixelRatio||1;r=window.innerWidth,i=window.innerHeight,e.width=r*t,e.height=i*t,n.setTransform(t,0,0,t,0,0);let s=Math.min(150,Math.round(r*i/12e3));for(;a.length<s;)a.push(o(!0));a.length=s}let c=performance.now();function l(e){let t=Math.min((e-c)/16.67,3);c=e,n.clearRect(0,0,r,i);for(let s of a)s.y+=s.speed*s.r*.5*t,s.x+=(s.drift+Math.sin(e/1500+s.phase)*.3)*t,s.y>i+10&&Object.assign(s,o(!1)),s.x>r+10&&(s.x=-10),s.x<-10&&(s.x=r+10),n.beginPath(),n.arc(s.x,s.y,s.r,0,Math.PI*2),n.fillStyle=`rgba(255,255,255,${s.opacity})`,n.fill();requestAnimationFrame(l)}window.addEventListener(`resize`,s),s(),requestAnimationFrame(l)}e();</script><script type="module">var e=``;document.addEventListener(`keydown`,t=>{if(t.ctrlKey||t.metaKey||t.altKey||t.key.length!==1)return;let n=t.target;n instanceof HTMLElement&&(n.isContentEditable||n.closest(`input, textarea, select`))||(e=(e+t.key.toLowerCase()).slice(-5),e===`nerds`&&window.location.pathname!==`/nerds/`&&(window.location.href=`/nerds/`))});</script></body></html>

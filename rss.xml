@@ -7,6 +7,16 @@
     <language>en-us</language>
     <atom:link href="https://lysdestic.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Getting a Hapaw Pet Fountain into Home Assistant</title>
+      <link>https://lysdestic.com/blog/hapaw-fountain-home-assistant/</link>
+      <guid isPermaLink="true">https://lysdestic.com/blog/hapaw-fountain-home-assistant/</guid>
+      <description>Local control of a Tuya-based Hapaw P006 fountain with Tuya Local: a custom device config, and a way to keep it through updates.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <category>homelab</category>
+      <category>home assistant</category>
+      <category>how-to</category>
+    </item>
+    <item>
       <title>Hello, World</title>
       <link>https://lysdestic.com/blog/hello-world/</link>
       <guid isPermaLink="true">https://lysdestic.com/blog/hello-world/</guid>

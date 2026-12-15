@@ -209,12 +209,6 @@ A few things I found while testing:
 - **Clean water low** and **tank removed** update right away.
 - The fountain has a backup battery, but it doesn't report battery level locally.
 
-## Alerts
+## Next up
 
-The point of all this is to not find out from a cat that the fountain is empty. The next step is notifications for:
-
-- Clean water low
-- Wastewater tank full
-- Clean tank not in place
-
-<!-- TODO: fill in once the alerts are built (automation, where they go, example message). -->
+The point of all this is to not find out from a cat that the fountain is empty. Alerts for low clean water, a full wastewater tank and a missing clean tank are next, and they'll get a post of their own.

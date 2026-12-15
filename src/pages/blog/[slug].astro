@@ -156,6 +156,12 @@ const { title, description, date, updated, tags, draft } = post.data
         font-size: 0.85rem;
     }
 
+    /* The site's gradient text sets -webkit-text-fill-color, which would hide Shiki's token colours */
+    .post-content :global(pre),
+    .post-content :global(pre *) {
+        -webkit-text-fill-color: currentColor;
+    }
+
     .post-content :global(code) {
         font-size: 0.9em;
     }

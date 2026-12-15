@@ -94,13 +94,29 @@ const { title, description, date, updated, tags, draft } = post.data
         line-height: 1.7;
     }
 
+    /* Sized in em so headings stay clearly larger than the post's body text */
     .post-content :global(h2),
     .post-content :global(h3),
     .post-content :global(h4) {
-        font-size: 1.4rem;
-        margin: 2rem 0 0.75rem;
+        margin: 2.5rem 0 0.75rem;
         padding: 0;
+        line-height: 1.25;
         -webkit-text-fill-color: unset;
+    }
+
+    .post-content :global(h2) {
+        font-size: 1.75em;
+        padding-bottom: 0.3rem;
+        border-bottom: 1px solid
+            color-mix(in oklab, currentColor 20%, transparent);
+    }
+
+    .post-content :global(h3) {
+        font-size: 1.35em;
+    }
+
+    .post-content :global(h4) {
+        font-size: 1.1em;
     }
 
     .post-content :global(img) {

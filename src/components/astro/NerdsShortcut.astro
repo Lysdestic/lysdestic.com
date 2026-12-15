@@ -1,0 +1,26 @@
+---
+// NerdsShortcut.astro: type "nerds" anywhere (outside form fields) to open /nerds/.
+// A typed word rather than a single key, so it can't fire by accident.
+---
+
+<script>
+    const secret = 'nerds'
+    let typed = ''
+
+    document.addEventListener('keydown', (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return
+        if (event.key.length !== 1) return
+        const target = event.target
+        if (
+            target instanceof HTMLElement &&
+            (target.isContentEditable ||
+                target.closest('input, textarea, select'))
+        )
+            return
+
+        typed = (typed + event.key.toLowerCase()).slice(-secret.length)
+        if (typed === secret && window.location.pathname !== '/nerds/') {
+            window.location.href = '/nerds/'
+        }
+    })
+</script>

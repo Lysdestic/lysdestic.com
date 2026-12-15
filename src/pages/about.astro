@@ -2,6 +2,10 @@
 import Layout from '../layouts/Layout.astro'
 import { Icon } from 'astro-icon/components'
 import { quotes } from '../data/quotes'
+import { contactLinks } from '../data/contactLinks'
+import LinkNewTab from '../components/astro/LinkNewTab.astro'
+
+const { lastfm, github, steam, xbox, storygraph } = contactLinks
 ---
 
 <Layout subtitle="About">
@@ -15,6 +19,9 @@ import { quotes } from '../data/quotes'
                     Punk, folk, country, indie, hip-hop, metal, jazz, new wave,
                     eurotrash, musack, etc, etc.
                 </p>
+                <p class="card-link">
+                    <LinkNewTab link={lastfm.link}>Last.fm →</LinkNewTab>
+                </p>
             </li>
             <li class="interest-card">
                 <Icon name="mdi:music-clef-bass" aria-hidden="true" />
@@ -23,7 +30,7 @@ import { quotes } from '../data/quotes'
                     20+ years experienced bassist; rocking the PDX punk scene
                     since 2013.
                 </p>
-                <p class="gear-link">
+                <p class="card-link">
                     <a href="/gear/">My gear →</a>
                 </p>
             </li>
@@ -34,6 +41,9 @@ import { quotes } from '../data/quotes'
                     Avid Linux user since 2003, preferably openSUSE. Homelab
                     enthusiast.
                 </p>
+                <p class="card-link">
+                    <LinkNewTab link={github.link}>GitHub →</LinkNewTab>
+                </p>
             </li>
             <li class="interest-card">
                 <Icon name="mdi:microsoft-xbox-controller" aria-hidden="true" />
@@ -41,6 +51,10 @@ import { quotes } from '../data/quotes'
                 <p>
                     Playing, modding, and breaking video games on a platform
                     near you.
+                </p>
+                <p class="card-link">
+                    <LinkNewTab link={steam.link}>Steam</LinkNewTab> |{' '}
+                    <LinkNewTab link={xbox.link}>Xbox</LinkNewTab>
                 </p>
             </li>
             <li class="interest-card">
@@ -54,14 +68,23 @@ import { quotes } from '../data/quotes'
                 <h2>Reading</h2>
                 <p id="quote-text"></p>
                 <p class="quote-source" id="quote-source"></p>
+                <p class="card-link">
+                    <LinkNewTab link={storygraph.link}>StoryGraph →</LinkNewTab>
+                </p>
             </li>
         </ul>
     </article>
 </Layout>
 
 <style>
-    .gear-link {
-        margin-top: 0.75rem;
+    /* Pin each card's link to the bottom so links line up across a row */
+    .interest-card > :global(svg) {
+        align-self: center;
+    }
+
+    .card-link {
+        margin-top: auto;
+        padding-top: 0.75rem;
         font-style: normal;
     }
 </style>

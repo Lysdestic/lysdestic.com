@@ -24,4 +24,19 @@ export const contactLinks = {
         link: 'https://www.facebook.com/lysdestic',
         text: 'Facebook',
     },
+    steam: {
+        label: 'Lysdestic on Steam',
+        link: 'https://steamcommunity.com/id/Lysdestic/',
+        text: 'Steam',
+    },
+    xbox: {
+        label: 'Lysdestic on Xbox',
+        link: 'https://www.xboxgamertag.com/search/Lysdestic',
+        text: 'Xbox',
+    },
+    storygraph: {
+        label: 'Lysdestic on StoryGraph',
+        link: 'https://app.thestorygraph.com/profile/lysdestic',
+        text: 'StoryGraph',
+    },
 }

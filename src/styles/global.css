@@ -620,6 +620,8 @@ main {
 }
 
 .interest-card {
+    display: flex;
+    flex-direction: column;
     padding: 1.5rem 1rem;
     text-align: center;
     border: 1px solid color-mix(in oklab, currentColor 20%, transparent);

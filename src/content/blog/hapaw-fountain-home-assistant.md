@@ -3,10 +3,7 @@ title: 'Getting a Hapaw Pet Fountain into Home Assistant'
 description: 'Local control of a Tuya-based Hapaw P006 fountain with Tuya Local: a custom device config, and a way to keep it through updates.'
 date: 2026-12-14
 tags: ['homelab', 'home assistant', 'how-to']
-draft: true
 ---
-
-<!-- Draft: not published until `draft: true` is removed (or set to false). -->
 
 ## The fountain
 

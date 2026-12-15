@@ -7,7 +7,6 @@
 - [ ] **Cloudflare Full (strict)** — needs a `lysdestic.com` certificate on the host first (Cloudflare Origin Certificate via StackCP SSL); the host currently serves only `*.stackcp.com`
 - [ ] **Tighten DMARC** — after about two weeks of reports showing only passes, change `p=none` to `p=quarantine`
 - [ ] **Cloudflare edge caching (optional)** — cache HTML at the edge and purge on deploy; only worth it if first-byte time matters
-- [ ] **Deploy output** — have `host-deploy.sh` report what changed ("Already up to date" vs "N files updated") instead of always printing "Deployed"
 - [ ] **Add more quotes to `quotes.ts`** — current pool is 11, more variety = better per-visit randomness
 
 ## Someday
@@ -43,3 +42,4 @@
 - [x] **Gear links** — optional `link` per item; 5S Audio fuzz links to its Reverb shop
 - [x] **Mobile overflow** — `main { overflow-x: clip }` stops the slide-in animation causing horizontal scroll
 - [x] **Earlier cleanup** — dead files removed, hamburger fixes, external link hardening, `npm run check`, Prettier pass, siterev fix
+- [x] **Deploy output** — `host-deploy.sh` says "Already up to date" or how many files changed

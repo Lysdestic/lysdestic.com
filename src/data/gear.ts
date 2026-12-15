@@ -1,6 +1,7 @@
 export interface GearItem {
     label: string
     name: string
+    link?: string
 }
 
 export interface GearSection {
@@ -35,7 +36,11 @@ export const gear: GearSection[] = [
             { label: 'Comp', name: 'SD Studio Bass' },
             { label: 'Octave', name: 'Pico POG' },
             { label: 'Wah', name: '105Q Bass Wah' },
-            { label: 'Fuzz', name: 'Arlington Fuzz' },
+            {
+                label: 'Fuzz',
+                name: '5S Audio Arlington Fuzz',
+                link: 'https://reverb.com/shop/5saudio',
+            },
             { label: 'Fuzz', name: 'Sovtek Big Muff' },
             {
                 label: 'Drive',

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { gear } from '../data/gear'
+import LinkNewTab from '../components/astro/LinkNewTab.astro'
 ---
 
 <Layout subtitle="Current Equipment">
@@ -14,7 +15,15 @@ import { gear } from '../data/gear'
                         {section.items.map((item) => (
                             <>
                                 <dt>{item.label}</dt>
-                                <dd>{item.name}</dd>
+                                <dd>
+                                    {item.link ? (
+                                        <LinkNewTab link={item.link}>
+                                            {item.name}
+                                        </LinkNewTab>
+                                    ) : (
+                                        item.name
+                                    )}
+                                </dd>
                             </>
                         ))}
                     </dl>

@@ -10,9 +10,11 @@ draft: true
 
 ## The fountain
 
-The cats got a new water fountain: a [Hapaw P006](https://www.amazon.com/dp/B0HHHF6YM6). It's a 4 L "water-changing" fountain rather than a filter fountain. Clean water goes in a top-fill tank, and every 24 or 48 hours (or whenever you tell it to) it drains the bowl into a 3.5 L wastewater tank underneath and refills it with fresh water. No filters to replace, just two tanks to manage.
+I've gone through several water fountains for the cats, and after some (unfortunately effective) social media marketing, I've got a new one: a [Hapaw P006](https://www.amazon.com/dp/B0HHHF6YM6). It's a 4 L "water-changing" fountain rather than a filter fountain. Clean water goes in a top-fill tank, and every 24 or 48 hours (or whenever you tell it to) it drains the bowl into a 3.5 L wastewater tank underneath and refills it with fresh water.
 
-It comes with its own app, and I wanted it in Home Assistant instead, ideally without depending on anyone's cloud.
+Believe it or not, the water changing (as opposed to recirculating) was only a secondary reason I bought it. The main draw was the off-chance it would work locally with Home Assistant.
+
+It comes with its own app, but I wanted it in Home Assistant instead, ideally without depending on anyone's cloud.
 
 ## Why local control
 

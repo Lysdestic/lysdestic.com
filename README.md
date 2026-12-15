@@ -27,7 +27,8 @@ src/
   assets/           # Images (portrait, avatar) and gifs
   components/
     astro/          # Header, Footer, Navigation, LinkNewTab, Email, VideoPlayer,
-                    # PostList (blog listings), Snow (December snowfall)
+                    # PostList (blog listings), Snow (December snowfall),
+                    # NerdsShortcut (type "nerds" to open /nerds)
   content/
     blog/           # Blog posts, one Markdown file each
   content.config.ts # Blog collection schema
@@ -166,13 +167,27 @@ draft: true # optional; drafts show in `npm run dev` only
 
 To publish a draft, remove `draft: true`, commit, push, and run `sitedeploy`.
 
+Code blocks inside posts are left exactly as written: `.prettierrc` turns off embedded-code formatting for `src/content/blog/*.md`, so config snippets stay copy-paste accurate.
+
+---
+
+## Accessibility
+
+Checked in December 2026 with axe (WCAG 2.1 AA plus best practices) and `html-validate`, in light and dark mode: no issues. Things to keep in mind when changing the site:
+
+- **Nav drawer** uses `inert` while closed, so keyboard users can't tab into hidden links. Keep toggling `inert` (not `aria-hidden`) in `Navigation.astro`.
+- **Headings** go `h1` (page title) then `h2` for sections. Don't skip levels; style with classes instead.
+- **Reduced motion:** `global.css` turns animations off for visitors who ask for less motion, and `Snow.astro` skips the snow.
+- **Alt text:** describe meaningful images; use `alt=""` only for decorative ones.
+- **Valid HTML:** no block elements (`div`, `address`) inside inline ones (`span`, `button`).
+
 ---
 
 ## Making changes
 
 ### Updating gear
 
-Edit `src/data/gear.ts`. Each group renders as a section on `/gear` with label/value rows.
+Edit `src/data/gear.ts`. Each group renders as a section on `/gear` with label/value rows. Add an optional `link` to an item to make its name an external link (opens in a new tab), like the 5S Audio fuzz.
 
 ### Adding a social/contact link
 

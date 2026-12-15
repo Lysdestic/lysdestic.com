@@ -119,6 +119,30 @@ const { title, description, date, updated, tags, draft } = post.data
         font-size: 1.1em;
     }
 
+    .post-content :global(table) {
+        width: 100%;
+        margin: 1.5rem 0;
+        border-collapse: collapse;
+        font-size: 0.9em;
+        line-height: 1.4;
+    }
+
+    .post-content :global(th),
+    .post-content :global(td) {
+        padding: 0.5rem 0.75rem;
+        text-align: left;
+        vertical-align: top;
+        border: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+    }
+
+    .post-content :global(th) {
+        background: color-mix(in oklab, currentColor 10%, transparent);
+    }
+
+    .post-content :global(tbody tr:nth-child(even)) {
+        background: color-mix(in oklab, currentColor 4%, transparent);
+    }
+
     .post-content :global(img) {
         max-width: 100%;
         height: auto;

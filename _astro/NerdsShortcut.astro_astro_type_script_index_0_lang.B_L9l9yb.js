@@ -1,0 +1,1 @@
+import{t as e}from"./onTyped.C0KVXtZb.js";e(`nerds`,()=>{window.location.pathname!==`/nerds/`&&(window.location.href=`/nerds/`)});

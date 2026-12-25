@@ -1,0 +1,1 @@
+function e(e,t){let n=``;document.addEventListener(`keydown`,r=>{if(r.ctrlKey||r.metaKey||r.altKey||r.key.length!==1)return;let i=r.target;i instanceof HTMLElement&&(i.isContentEditable||i.closest(`input, textarea, select`))||(n=(n+r.key.toLowerCase()).slice(-e.length),n===e&&(n=``,t()))})}export{e as t};

@@ -60,7 +60,7 @@ src/
   styles/
     global.css      # All global styles, animations, dark mode
     web1.css        # Styles for the 1999 easter egg
-  web1/             # The 1999 easter egg: page, dial-up, audio, gifs, dialogs
+  web1/             # The 1999 easter egg: page, dial-up, audio, gifs, dialogs, storage
 ```
 
 ---
@@ -118,6 +118,9 @@ Type `ATDT` (the Hayes modem command for "dial this number") on any page to dial
 - `Web1.astro` holds the triggers (`DIAL`, `HANG_UP`, `TAPS`). It is the only part regular visitors download; `src/web1/`, `web1.css` and the fonts load on demand.
 - `src/web1/page.ts` adds the banner, sidebar, guestbook and so on around the real page content, so new pages get the treatment automatically. New top-level pages can be added to its `NAV` list.
 - Sounds and "GIFs" are generated in the browser: no audio or image files.
+- The dial-up sound takes about 11 seconds. Its timings are the constants under "Modem" in `src/web1/audio.ts`; the terminal messages in `dialup.ts` follow them.
+- About 1 dial in 8 (`BUSY_ODDS` in `dialup.ts`) gets a busy signal and redials by itself, never twice in a row.
+- If the 1999 files don't load, a NO DIALTONE dialog appears. It is built inside `Web1.astro` because the regular dialogs may be what failed.
 - Hanging up reloads the page, so nothing needs to be undone by hand.
 - With reduced motion on, the marquees, popups, cursor trail and animations are off.
 - The font is Comic Sans where installed, otherwise the bundled Comic Neue (SIL Open Font License, in `src/assets/fonts/comic-neue/`).

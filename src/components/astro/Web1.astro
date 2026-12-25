@@ -39,6 +39,21 @@ import web1Css from '../../styles/web1.css?url'
     const isOn = () => root.classList.contains('web1')
     let dialing = false
 
+    // Windows 95 by hand: the 1999 styles and dialogs are what didn't load
+    async function noDialtone() {
+        const dialog = document.createElement('dialog')
+        dialog.ariaLabel = 'Dial-Up Networking'
+        dialog.style.cssText =
+            'width:340px;padding:3px;color:#000;background:#c0c0c0;border:2px outset #fff;font:13px Tahoma,Arial,sans-serif'
+        dialog.innerHTML = `<div style="padding:0 6px;color:#fff;background:#000080"><b>Dial-Up Networking</b></div>
+            <div style="padding:14px 12px">❌ <b>NO DIALTONE</b><br>Check that the phone cord is plugged in, then reload the page and dial again.</div>
+            <form method="dialog" style="padding-bottom:10px;text-align:center"><button style="width:80px;color:#000;background:#c0c0c0;border:2px outset #fff;font:inherit">OK</button></form>`
+        document.body.append(dialog)
+        dialog.showModal()
+        await new Promise((closed) => (dialog.onclose = closed))
+        dialog.remove()
+    }
+
     async function dialUp() {
         if (dialing || isOn()) return
         dialing = true
@@ -46,17 +61,23 @@ import web1Css from '../../styles/web1.css?url'
             const stylesheet = document.createElement('link')
             stylesheet.rel = 'stylesheet'
             stylesheet.href = web1Css
-            const styled = new Promise<void>((resolve, reject) => {
-                stylesheet.onload = () => resolve()
-                stylesheet.onerror = () => reject(new Error('NO DIALTONE'))
+            const styled = new Promise((resolve, reject) => {
+                stylesheet.onload = resolve
+                stylesheet.onerror = reject
             })
             document.head.append(stylesheet)
 
-            const [{ connect }, { goBackTo1999 }] = await Promise.all([
+            const loaded = await Promise.all([
                 import('../../web1/dialup'),
                 import('../../web1/page'),
                 styled,
-            ])
+            ]).catch(() => null)
+            if (!loaded) {
+                stylesheet.remove()
+                await noDialtone()
+                return
+            }
+            const [{ connect }, { goBackTo1999 }] = loaded
             if (await connect()) goBackTo1999()
         } finally {
             dialing = false
@@ -80,8 +101,12 @@ import web1Css from '../../styles/web1.css?url'
     // The Back button can restore a page from before the mode was switched
     window.addEventListener('pageshow', (event) => {
         if (!event.persisted) return
-        if (isOn() !== (sessionStorage.getItem('web1') === 'on')) {
-            window.location.reload()
+        try {
+            if (isOn() !== (sessionStorage.getItem('web1') === 'on')) {
+                window.location.reload()
+            }
+        } catch {
+            // Storage blocked: nothing to compare with
         }
     })
 

@@ -1,25 +1,10 @@
 import { startMusic, stopMusic } from './audio'
 import { hangUp } from './dialup'
 import { construction, ditherImage, flames, globe, hamster, mail } from './gifs'
+import { recall, remember } from './storage'
 import { openWindow } from './window95'
 
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-function remember(key: string, value: string): void {
-    try {
-        sessionStorage.setItem(key, value)
-    } catch {
-        // Storage blocked: 1999 lasts until the next page
-    }
-}
-
-function recall(key: string): string | null {
-    try {
-        return sessionStorage.getItem(key)
-    } catch {
-        return null
-    }
-}
 
 function build(className: string, html: string): HTMLElement {
     const el = document.createElement('div')
@@ -312,11 +297,13 @@ function sparkleCursor(): void {
     })
 }
 
-/** Blocks right-click exactly once, which is about how well it worked. */
+/** Blocks right-click once per tab, which is about how well it worked. */
 function noRightClick(): void {
     document.addEventListener(
         'contextmenu',
         (event) => {
+            if (recall('web1-right-click')) return
+            remember('web1-right-click', 'blocked')
             event.preventDefault()
             openWindow({
                 title: 'Microsoft Internet Explorer',

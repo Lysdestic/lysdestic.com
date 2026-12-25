@@ -251,7 +251,18 @@ html.web1 body {
 html.web1 body,
 html.web1
     body
-    :not(svg, svg *, pre, pre *, code, .w95, .w95 *, .w1-no-carrier) {
+    :not(
+        svg,
+        svg *,
+        pre,
+        pre *,
+        code,
+        .w95,
+        .w95 *,
+        .w1-88,
+        .w1-88 *,
+        .w1-no-carrier
+    ) {
     font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
 }
 

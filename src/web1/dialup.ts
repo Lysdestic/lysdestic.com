@@ -24,15 +24,16 @@ const BUSY_LOG = (at: BusyTimes): Log => [
     [250, 'OK'],
     [at.offHook, 'ATDT 503-555-0199'],
     [at.cut, 'BUSY'],
-    [at.cut + 600, 'Redialing...'],
+    [at.cut + 600, 'Waiting for someone to get off the phone...'],
+    [at.cut + 1800, 'Redialing...'],
 ]
-const REDIAL_AT = (at: BusyTimes) => at.cut + 1400
+const REDIAL_AT = (at: BusyTimes) => at.cut + 2600
 
 const LOG = (at: ModemTimes): Log => [
     [0, 'ATZ'],
     [250, 'OK'],
     [at.offHook, 'ATDT 503-555-0199'],
-    [at.ringback, 'Waiting for someone to get off the phone...'],
+    [at.ringback, 'RINGING'],
     [at.data, 'CARRIER 28800'],
     [at.cut, 'CONNECT 28800'],
     [at.cut + 400, 'Verifying username and password...'],

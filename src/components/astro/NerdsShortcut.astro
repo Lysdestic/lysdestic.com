@@ -4,22 +4,10 @@
 ---
 
 <script>
-    const secret = 'nerds'
-    let typed = ''
+    import { onTyped } from '../../lib/onTyped'
 
-    document.addEventListener('keydown', (event) => {
-        if (event.ctrlKey || event.metaKey || event.altKey) return
-        if (event.key.length !== 1) return
-        const target = event.target
-        if (
-            target instanceof HTMLElement &&
-            (target.isContentEditable ||
-                target.closest('input, textarea, select'))
-        )
-            return
-
-        typed = (typed + event.key.toLowerCase()).slice(-secret.length)
-        if (typed === secret && window.location.pathname !== '/nerds/') {
+    onTyped('nerds', () => {
+        if (window.location.pathname !== '/nerds/') {
             window.location.href = '/nerds/'
         }
     })

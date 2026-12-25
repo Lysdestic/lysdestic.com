@@ -12,7 +12,7 @@ A personal site and blog built with [Astro](https://astro.build). Hosted on The 
 - **Astro content collections** — Markdown blog posts in `src/content/blog/`
 - **[@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)** — generates `/sitemap-index.xml`
 - **[astro-icon](https://github.com/natemoo-re/astro-icon)** with `@iconify-json/ion`, `@iconify-json/mdi`, `@iconify-json/simple-icons` — icon sets
-- **System fonts** — Segoe UI/Tahoma/Verdana for body text, Georgia for headings; no web fonts are loaded
+- **System fonts** — Segoe UI/Tahoma/Verdana for body text, Georgia for headings; no web fonts are loaded (except in [1999](#1999))
 - **Prettier** — code formatting, enforced in CI
 - **TypeScript** (strict) — via `astro/tsconfigs/strictest`
 - **[@astrojs/check](https://docs.astro.build/en/guides/typescript/#type-checking)** — typed diagnostics for `.astro` files and scripts
@@ -28,7 +28,8 @@ src/
   components/
     astro/          # Header, Footer, Navigation, LinkNewTab, Email, VideoPlayer,
                     # PostList (blog listings), Snow (December snowfall),
-                    # NerdsShortcut (type "nerds" to open /nerds)
+                    # NerdsShortcut (type "nerds" to open /nerds),
+                    # Web1 (type "ATDT" to visit 1999)
   content/
     blog/           # Blog posts, one Markdown file each
   content.config.ts # Blog collection schema
@@ -40,6 +41,7 @@ src/
     site.ts         # Site config (host, CDN)
   lib/
     blog.ts         # getPosts, getTags, tagSlug, formatDate
+    onTyped.ts      # Run a callback when a word is typed
   layouts/
     Layout.astro    # Base layout wrapping all pages
   pages/            # One file per route
@@ -57,6 +59,8 @@ src/
     404.astro       # 404 page
   styles/
     global.css      # All global styles, animations, dark mode
+    web1.css        # Styles for the 1999 easter egg
+  web1/             # The 1999 easter egg: page, dial-up, audio, gifs, dialogs
 ```
 
 ---
@@ -106,6 +110,17 @@ On every page load, the `<h1>` fades in over 2s and the `.gradient-container` co
 ### Snow
 
 `Snow.astro` (included in `Layout.astro`) draws a light snowfall overlay. The date check runs in the visitor's browser, on each page load, so snow starts on December 1 and stops on January 1 without a rebuild.
+
+### 1999
+
+Type `ATDT` (the Hayes modem command for "dial this number") on any page to dial up the 1999 version of the site. Without a keyboard, tap the footer's siterev line 7 times. Type `+++` (the modem escape sequence) or click **Disconnect** to hang up. The mode lasts for the browser tab.
+
+- `Web1.astro` holds the triggers (`DIAL`, `HANG_UP`, `TAPS`). It is the only part regular visitors download; `src/web1/`, `web1.css` and the fonts load on demand.
+- `src/web1/page.ts` adds the banner, sidebar, guestbook and so on around the real page content, so new pages get the treatment automatically. New top-level pages can be added to its `NAV` list.
+- Sounds and "GIFs" are generated in the browser: no audio or image files.
+- Hanging up reloads the page, so nothing needs to be undone by hand.
+- With reduced motion on, the marquees, popups, cursor trail and animations are off.
+- The font is Comic Sans where installed, otherwise the bundled Comic Neue (SIL Open Font License, in `src/assets/fonts/comic-neue/`).
 
 ### Astro 7 whitespace
 

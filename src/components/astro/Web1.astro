@@ -1,0 +1,89 @@
+---
+// Web1.astro: the 1999 easter egg. Goes in <head>.
+//
+// Type "ATDT" (the Hayes modem command for "dial this number") on any page to
+// dial up the 1999 version of the site. "+++" (the modem escape sequence) or the
+// Disconnect button hangs up. No keyboard: tap the footer's siterev 7 times,
+// the way Android unlocks developer mode from its build number.
+//
+// The mode lasts for the browser tab (sessionStorage). Everything heavy lives in
+// src/web1/ and web1.css, which are only downloaded once someone dials in.
+import web1Css from '../../styles/web1.css?url'
+---
+
+<script is:inline define:vars={{ web1Css }}>
+    // Runs before first paint so 1999 pages don't flash the modern design.
+    // document.write because it blocks rendering, and because it's 1999.
+    try {
+        if (sessionStorage.getItem('web1') === 'on') {
+            document.documentElement.classList.add('web1')
+            document.write(`<link rel="stylesheet" href="${web1Css}">`)
+            // Set here as well as in page.ts: phones pick their zoom early
+            document.querySelector('meta[name="viewport"]').content =
+                `width=800, initial-scale=${screen.width / 800}`
+        }
+    } catch {
+        // Storage blocked: the page just stays in this century
+    }
+</script>
+
+<script>
+    import web1Css from '../../styles/web1.css?url'
+    import { onTyped } from '../../lib/onTyped'
+
+    const DIAL = 'atdt'
+    const HANG_UP = '+++'
+    const TAPS = 7
+
+    const root = document.documentElement
+    const isOn = () => root.classList.contains('web1')
+    let dialing = false
+
+    async function dialUp() {
+        if (dialing || isOn()) return
+        dialing = true
+        try {
+            const stylesheet = document.createElement('link')
+            stylesheet.rel = 'stylesheet'
+            stylesheet.href = web1Css
+            const styled = new Promise<void>((resolve, reject) => {
+                stylesheet.onload = () => resolve()
+                stylesheet.onerror = () => reject(new Error('NO DIALTONE'))
+            })
+            document.head.append(stylesheet)
+
+            const [{ connect }, { goBackTo1999 }] = await Promise.all([
+                import('../../web1/dialup'),
+                import('../../web1/page'),
+                styled,
+            ])
+            if (await connect()) goBackTo1999()
+        } finally {
+            dialing = false
+        }
+    }
+
+    onTyped(DIAL, () => void dialUp())
+    onTyped(HANG_UP, () => {
+        if (isOn()) void import('../../web1/dialup').then((m) => m.hangUp())
+    })
+
+    let taps = 0
+    let lastTap = 0
+    document.querySelector('.site-footer p')?.addEventListener('click', (e) => {
+        if (e.target instanceof Element && e.target.closest('a')) return
+        taps = Date.now() - lastTap < 800 ? taps + 1 : 1
+        lastTap = Date.now()
+        if (taps === TAPS) void dialUp()
+    })
+
+    // The Back button can restore a page from before the mode was switched
+    window.addEventListener('pageshow', (event) => {
+        if (!event.persisted) return
+        if (isOn() !== (sessionStorage.getItem('web1') === 'on')) {
+            window.location.reload()
+        }
+    })
+
+    if (isOn()) void import('../../web1/page').then((m) => m.goBackTo1999())
+</script>

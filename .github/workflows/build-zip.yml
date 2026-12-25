@@ -28,6 +28,11 @@ jobs:
         id: sd
         run: |
           SD=$(node -e "const e=new Date('1987-07-15T00:00:00Z');process.stdout.write(((((Date.now()-e.getTime())/1000/3155.76)+410000)/10).toFixed(1))")
+          # Builds within the same 0.1 (about 53 minutes) get a letter: 80448.1, 80448.1a, 80448.1b...
+          git fetch -q --depth=100 origin production
+          SAME=$(git log --format=%s FETCH_HEAD | grep -cE "^siterev ${SD//./\\.}[a-z]* " || true)
+          LETTERS=('' {a..z} {a..z}{a..z})
+          SD+=${LETTERS[SAME]}
           echo "stardate=$SD" >> "$GITHUB_OUTPUT"
           echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
           echo "built=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"

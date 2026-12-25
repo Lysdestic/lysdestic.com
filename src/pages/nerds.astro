@@ -295,6 +295,6 @@ const repoUrl = 'https://github.com/Lysdestic/lysdestic.com'
     else window.addEventListener('load', () => setTimeout(showTiming, 0))
 
     const siterevEl = document.querySelector('footer p')
-    const match = siterevEl?.textContent?.match(/siterev[:\s]*([\d.]+)/)
+    const match = siterevEl?.textContent?.match(/siterev[:\s]*([\d.]+[a-z]*)/)
     set('siterev', match?.[1] ?? 'dev')
 </script>

@@ -143,7 +143,7 @@ The footer displays a build-time stardate using the TNG formula anchored to the 
 
 Reference: [trekguide.com/Stardates.htm](https://trekguide.com/Stardates.htm)
 
-The stardate is calculated in CI at build time (see `.github/workflows/build-zip.yml`) and passed to the Astro build as `PUBLIC_STARDATE`. Each build on the `production` branch is committed as `siterev <stardate>`, so every deployed build is traceable to a stardate.
+The stardate is calculated in CI at build time (see `.github/workflows/build-zip.yml`) and passed to the Astro build as `PUBLIC_STARDATE`. Each build on the `production` branch is committed as `siterev <stardate>`, so every deployed build is traceable to a stardate. A stardate only changes every 53 minutes or so, so further builds at the same one get a letter: `80448.1`, `80448.1a`, `80448.1b`.
 
 In local dev (`npm run dev`), `PUBLIC_STARDATE` is not set and the footer displays `siterev dev` as a fallback.
 

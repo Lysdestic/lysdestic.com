@@ -261,7 +261,7 @@ function statusBar(): HTMLElement {
         let i = 0
         window.setInterval(() => {
             i = (i + 1) % message.length
-            text.textContent = message.slice(i) + message.slice(0, i)
+            text.textContent = message.repeat(6).slice(i)
         }, 140)
     }
     return el
